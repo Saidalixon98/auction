@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  input, button, select { font-family: inherit; }
+  ::placeholder { color: #98A4B6; }
+  a { color: #0A65CC; text-decoration: none; }
+  a:hover { color: #0848A0; }
+  :root { --bg:#F5F7FB; --card:#FFFFFF; --line:#E8EDF4; --line2:#EEF2F7; --txt:#0C1A2E; --txt2:#3A4658; --txt3:#5A6A7E; --mut:#8893A4; --chip:#F1F4F9; --tile:#FAFBFD; --hdr:rgba(255,255,255,0.88); }
+  [data-theme="dark"] { --bg:#0B1524; --card:#131F33; --line:#20304A; --line2:#1B2A42; --txt:#F0F4FA; --txt2:#D3DCE9; --txt3:#A9B6C8; --mut:#7E8CA0; --chip:#1B2A42; --tile:#172439; --hdr:rgba(13,22,38,0.88); }
+  .lt-scroll::-webkit-scrollbar { width: 8px; height: 8px; }
+  .lt-scroll::-webkit-scrollbar-thumb { background: #98A4B655; border-radius: 8px; }
+  .lt-scroll::-webkit-scrollbar-track { background: transparent; }
+  @keyframes lt-blink { 0%,80%,100%{ opacity:.25 } 40%{ opacity:1 } }
+  @keyframes lt-pulse { 0%,100%{ box-shadow:0 0 0 0 rgba(110,59,240,.35) } 50%{ box-shadow:0 0 0 10px rgba(110,59,240,0) } }
+</style>
+</helmet>
+
+<div style="min-height:100vh; background:var(--bg); font-family:'Plus Jakarta Sans',system-ui,sans-serif; color:var(--txt2);">
+
+  <!-- ===== TOPBAR ===== -->
+  <header style="position:sticky; top:0; z-index:40; background:var(--hdr); backdrop-filter:saturate(160%) blur(10px); border-bottom:1px solid var(--line);">
+    <div style="max-width:1320px; margin:0 auto; height:66px; padding:0 24px; display:flex; align-items:center; gap:18px;">
+      <a href="Bosh sahifa.dc.html" style="display:flex; align-items:center; gap:10px; flex:0 0 auto;">
+        <div style="width:36px; height:36px; border-radius:10px; background:linear-gradient(135deg,#0A65CC,#0848A0); display:flex; align-items:center; justify-content:center;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6" stroke="#fff" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"></path></svg>
+        </div>
+        <div>
+          <div style="font-family:'Manrope'; font-weight:800; font-size:18px; letter-spacing:-0.02em; color:var(--txt); line-height:1.1;">E&#8209;AUKSION</div>
+          <div style="font-size:10.5px; color:var(--mut); font-weight:600;">Elektron savdo platformasi</div>
+        </div>
+      </a>
+      <button onClick="{{ toggleCatMenu }}" style="display:flex; align-items:center; gap:8px; flex:0 0 auto; height:44px; padding:0 17px; border-radius:12px; border:none; background:#0A65CC; color:#fff; font-size:14px; font-weight:700; cursor:pointer; box-shadow:0 4px 14px rgba(10,101,204,0.25);">
+        <sc-if value="{{ catMenuClosed }}" hint-placeholder-val="{{ true }}">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="7" height="7" rx="2" fill="#fff"/><rect x="14" y="3" width="7" height="7" rx="2" fill="#fff"/><rect x="3" y="14" width="7" height="7" rx="2" fill="#fff"/><rect x="14" y="14" width="7" height="7" rx="2" fill="#fff"/></svg>
+        </sc-if>
+        <sc-if value="{{ catMenuOpen }}" hint-placeholder-val="{{ false }}">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>
+        </sc-if>
+        Kategoriyalar
+      </button>
+      <div style="flex:1; display:flex; align-items:center; gap:8px; height:46px; padding:0 7px 0 16px; border-radius:999px; background:var(--chip); border:1px solid var(--line); max-width:640px; margin:0 auto;">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" style="flex:0 0 auto;"><circle cx="11" cy="11" r="7" stroke="#8893A4" stroke-width="1.8"></circle><path d="M21 21l-4.5-4.5" stroke="#8893A4" stroke-width="1.8" stroke-linecap="round"></path></svg>
+        <input placeholder="Lot raqami yoki mulk nomi bo&#8216;yicha izlash" style="flex:1; border:none; outline:none; font-size:14px; color:var(--txt); background:transparent; min-width:0;">
+        <a href="Lotlar.dc.html" style="flex:0 0 auto; display:flex; align-items:center; gap:6px; height:34px; padding:0 13px; border-radius:999px; background:linear-gradient(135deg,#0A65CC,#6E3BF0); color:#fff; font-size:12.5px; font-weight:700;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 3l1.6 4.2L17.8 8.8 13.6 10.4 12 14.6 10.4 10.4 6.2 8.8 10.4 7.2z" fill="#fff"></path></svg>
+          AI qidiruv
+        </a>
+      </div>
+      <div style="flex:0 0 auto; display:flex; align-items:center; gap:10px;">
+        <button onClick="{{ toggleTheme }}" title="Light / Dark" style="display:flex; align-items:center; width:64px; height:34px; padding:3px; border:1px solid var(--line); background:var(--chip); border-radius:999px; cursor:pointer; position:relative;">
+          <span style="position:absolute; top:3px; left:{{ themeKnobLeft }}; width:28px; height:26px; border-radius:999px; background:var(--card); box-shadow:0 1px 4px rgba(8,18,34,0.25); transition:left .22s;"></span>
+          <span style="flex:1; display:flex; align-items:center; justify-content:center; position:relative;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4.5" stroke="{{ sunColor }}" stroke-width="1.8"></circle><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5 5l1.8 1.8M17.2 17.2L19 19M19 5l-1.8 1.8M6.8 17.2L5 19" stroke="{{ sunColor }}" stroke-width="1.8" stroke-linecap="round"></path></svg>
+          </span>
+          <span style="flex:1; display:flex; align-items:center; justify-content:center; position:relative;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M20 13.5A8 8 0 1110.5 4 6.5 6.5 0 0020 13.5z" stroke="{{ moonColor }}" stroke-width="1.8" stroke-linejoin="round"></path></svg>
+          </span>
+        </button>
+        <button title="Maxsus imkoniyatlar" style="width:38px; height:38px; border:1px solid var(--line); background:var(--card); border-radius:9px; display:flex; align-items:center; justify-content:center; cursor:pointer;">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" stroke="var(--txt3)" stroke-width="1.7"></path><circle cx="12" cy="12" r="2.8" stroke="var(--txt3)" stroke-width="1.7"></circle></svg>
+        </button>
+        <button style="display:flex; align-items:center; gap:6px; height:38px; padding:0 12px; border:1px solid var(--line); background:var(--card); border-radius:9px; font-size:13px; font-weight:600; color:var(--txt2); cursor:pointer;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="var(--txt3)" stroke-width="1.6"></circle><path d="M3 12h18M12 3c2.5 2.5 2.5 15 0 18M12 3c-2.5 2.5-2.5 15 0 18" stroke="var(--txt3)" stroke-width="1.6"></path></svg>
+          O&#8216;z
+        </button>
+        <button style="height:40px; padding:0 18px; border:none; border-radius:10px; background:#0A65CC; color:#fff; font-size:13px; font-weight:700; cursor:pointer;">Shaxsiy kabinet</button>
+      </div>
+    </div>
+    <div style="border-top:1px solid var(--line);">
+      <div style="max-width:1320px; margin:0 auto; height:48px; padding:0 24px; display:flex; align-items:center; gap:6px;">
+        <a href="Lotlar.dc.html" style="padding:7px 11px; border-radius:8px; font-size:13.5px; font-weight:600; color:var(--txt);">Lotlar</a>
+        <a href="#" style="padding:7px 11px; border-radius:8px; font-size:13.5px; font-weight:500; color:var(--txt3);">Yordam</a>
+        <a href="#" style="padding:7px 11px; border-radius:8px; font-size:13.5px; font-weight:500; color:var(--txt3);">Savdo haqida</a>
+        <a href="#" style="padding:7px 11px; border-radius:8px; font-size:13.5px; font-weight:500; color:var(--txt3);">Preferensiyalar</a>
+        <a href="#" style="padding:7px 11px; border-radius:8px; font-size:13.5px; font-weight:500; color:var(--txt3);">Interaktiv xizmatlar</a>
+        <a href="#" style="padding:7px 11px; border-radius:8px; font-size:13.5px; font-weight:500; color:var(--txt3);">Korporativ boshqaruv</a>
+        <a href="#" style="padding:7px 11px; border-radius:8px; font-size:13.5px; font-weight:500; color:var(--txt3);">Yangiliklar</a>
+        <a href="#" style="padding:7px 11px; border-radius:8px; font-size:13.5px; font-weight:500; color:var(--txt3);">Bog&#8216;lanish</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== CATEGORY MEGA-MENU ===== -->
+  <sc-if value="{{ catMenuOpen }}" hint-placeholder-val="{{ false }}">
+    <div class="lt-scroll" style="position:fixed; top:115px; left:0; right:0; bottom:0; z-index:36; background:var(--card); overflow-y:auto;">
+      <div style="max-width:1320px; margin:0 auto; min-height:100%; padding:24px 24px 32px; display:grid; grid-template-columns:286px 1fr; gap:26px; align-items:start;">
+        <div style="display:flex; flex-direction:column; gap:3px; border-right:1px solid var(--line2); padding-right:20px;">
+          <sc-for list="{{ catGroups }}" as="g" hint-placeholder-count="8">
+            <div onMouseEnter="{{ g.onHover }}" onClick="{{ g.onClick }}" style="display:flex; align-items:center; gap:13px; padding:11px 13px; border-radius:14px; background:{{ g.rowBg }}; cursor:pointer;">
+              <span style="width:36px; height:36px; border-radius:10px; background:{{ g.tint }}; display:flex; align-items:center; justify-content:center; flex:0 0 auto;">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="7" height="7" rx="1.5" stroke="{{ g.color }}" stroke-width="1.8"/><rect x="14" y="3" width="7" height="7" rx="1.5" stroke="{{ g.color }}" stroke-width="1.8"/><rect x="3" y="14" width="7" height="7" rx="1.5" stroke="{{ g.color }}" stroke-width="1.8"/><rect x="14" y="14" width="7" height="7" rx="1.5" stroke="{{ g.color }}" stroke-width="1.8"/></svg>
+              </span>
+              <span style="flex:1; font-size:14px; font-weight:600; color:var(--txt);">{{ g.label }}</span>
+              <span style="font-size:12px; color:var(--mut); font-weight:600;">{{ g.count }}</span>
+            </div>
+          </sc-for>
+        </div>
+        <div style="padding:6px 4px 0 6px;">
+          <div style="font-family:'Manrope'; font-weight:800; font-size:26px; color:var(--txt); letter-spacing:-0.02em; margin-bottom:22px;">{{ activeGroupLabel }}</div>
+          <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px 40px;">
+            <sc-for list="{{ activeSubs }}" as="s" hint-placeholder-count="6">
+              <div onClick="{{ s.onClick }}" style="display:flex; align-items:center; justify-content:space-between; padding:8px 2px; cursor:pointer; border-radius:7px;">
+                <span style="font-size:14.5px; font-weight:500; color:var(--txt2);" style-hover="color:#0A65CC;">{{ s.label }}</span>
+                <span style="font-size:12px; color:var(--mut); font-weight:600;">{{ s.count }}</span>
+              </div>
+            </sc-for>
+          </div>
+          <button onClick="{{ activeGroupAll }}" style="display:flex; align-items:center; gap:7px; margin-top:22px; height:38px; padding:0 15px; border-radius:10px; border:1px solid var(--line); background:var(--card); color:#0A65CC; font-size:13px; font-weight:700; cursor:pointer;">
+            Barchasini ko&#8216;rish
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="#0A65CC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <div style="max-width:1320px; margin:0 auto; padding:26px 24px 0;">
+
+    <!-- ===== MULK TURI ===== -->
+    <h2 style="font-family:'Manrope'; font-weight:800; font-size:21px; color:var(--txt); margin:0 0 14px; letter-spacing:-0.02em;">Mulk turi bo‘yicha qidirish</h2>
+    <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:12px;">
+      <sc-for list="{{ mulkTiles }}" as="t" hint-placeholder-count="8">
+        <a href="Lotlar.dc.html" style="display:flex; align-items:center; gap:12px; padding:14px 15px; border-radius:14px; background:var(--card); border:1px solid var(--line); cursor:pointer; color:var(--txt);" style-hover="border-color:#0A65CC;">
+          <span style="width:40px; height:40px; border-radius:11px; background:{{ t.tint }}; display:flex; align-items:center; justify-content:center; flex:0 0 auto;">{{ t.icon }}</span>
+          <span style="flex:1; font-size:13.5px; font-weight:600; line-height:1.3;">{{ t.label }}</span>
+          <span style="font-size:12px; color:var(--mut); font-weight:700;">{{ t.count }}</span>
+        </a>
+      </sc-for>
+    </div>
+
+    <!-- ===== BANNERS (redesigned) ===== -->
+    <div style="display:grid; grid-template-columns:1.35fr 1fr 1fr; gap:14px; margin-top:26px;">
+      <div style="border-radius:18px; padding:24px; background:linear-gradient(120deg,#0C1A2E 30%,#10386B); color:#fff; position:relative; overflow:hidden; min-height:190px; display:flex; flex-direction:column;">
+        <div style="position:absolute; top:-60px; right:-40px; width:260px; height:260px; border-radius:50%; background:radial-gradient(circle, rgba(10,101,204,0.55), transparent 68%);"></div>
+        <span style="display:inline-flex; align-self:flex-start; padding:5px 11px; border-radius:999px; background:rgba(255,255,255,0.12); font-size:11.5px; font-weight:700; letter-spacing:0.04em;">IPOTEKA KREDITI</span>
+        <div style="font-family:'Manrope'; font-weight:800; font-size:24px; letter-spacing:-0.02em; margin-top:12px; position:relative;">“Ugam River” turar-joy majmuasi</div>
+        <div style="display:flex; gap:18px; margin-top:12px; position:relative;">
+          <div><div style="font-family:'Manrope'; font-weight:800; font-size:18px;">17,5%</div><div style="font-size:11.5px; color:#9FB1C7;">yillik stavka</div></div>
+          <div><div style="font-family:'Manrope'; font-weight:800; font-size:18px;">15 yil</div><div style="font-size:11.5px; color:#9FB1C7;">muddatga</div></div>
+          <div><div style="font-family:'Manrope'; font-weight:800; font-size:18px;">3 yil</div><div style="font-size:11.5px; color:#9FB1C7;">imtiyozli davr</div></div>
+        </div>
+        <button style="margin-top:auto; align-self:flex-start; height:38px; padding:0 16px; border:none; border-radius:10px; background:#fff; color:#0C1A2E; font-size:13px; font-weight:700; cursor:pointer; position:relative;">Batafsil</button>
+      </div>
+      <div style="border-radius:18px; padding:22px; background:linear-gradient(135deg,#0E7C66,#12A184); color:#fff; position:relative; overflow:hidden; display:flex; flex-direction:column;">
+        <span style="display:inline-flex; align-self:flex-start; padding:5px 11px; border-radius:999px; background:rgba(255,255,255,0.16); font-size:11.5px; font-weight:700; letter-spacing:0.04em;">YER SAVDOLARI</span>
+        <div style="font-family:'Manrope'; font-weight:800; font-size:19px; letter-spacing:-0.01em; margin-top:12px; line-height:1.25;">Chorvoq suv ombori atrofidagi yerlar savdoda</div>
+        <div style="font-size:12.5px; color:rgba(255,255,255,0.85); margin-top:8px;">42 ta uchastka · 08.07 dan boshlanadi</div>
+        <button style="margin-top:auto; align-self:flex-start; height:38px; padding:0 16px; border:none; border-radius:10px; background:rgba(255,255,255,0.94); color:#0E7C66; font-size:13px; font-weight:700; cursor:pointer;">Lotlarni ko‘rish</button>
+      </div>
+      <div style="border-radius:18px; padding:22px; background:linear-gradient(135deg,#4B3B8F,#6E3BF0); color:#fff; position:relative; overflow:hidden; display:flex; flex-direction:column;">
+        <span style="display:inline-flex; align-self:flex-start; padding:5px 11px; border-radius:999px; background:rgba(255,255,255,0.16); font-size:11.5px; font-weight:700; letter-spacing:0.04em;">DAVLAT ULUSHI</span>
+        <div style="font-family:'Manrope'; font-weight:800; font-size:19px; letter-spacing:-0.01em; margin-top:12px; line-height:1.25;">“Telecom Devices Pro” MCHJ — 94,2% ulush</div>
+        <div style="font-size:12.5px; color:rgba(255,255,255,0.85); margin-top:8px;">Navoiy viloyati, Karmana tumani</div>
+        <button style="margin-top:auto; align-self:flex-start; height:38px; padding:0 16px; border:none; border-radius:10px; background:rgba(255,255,255,0.94); color:#4B3B8F; font-size:13px; font-weight:700; cursor:pointer;">Auksionga o‘tish</button>
+      </div>
+    </div>
+
+    <!-- ===== PARTNER STRIP ===== -->
+    <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:14px;">
+      <sc-for list="{{ partners }}" as="p" hint-placeholder-count="3">
+        <div style="display:flex; align-items:center; gap:13px; padding:16px 18px; border-radius:16px; background:var(--card); border:1px solid var(--line);">
+          <span style="width:42px; height:42px; border-radius:12px; background:{{ p.tint }}; display:flex; align-items:center; justify-content:center; flex:0 0 auto;">{{ p.icon }}</span>
+          <div>
+            <div style="font-family:'Manrope'; font-weight:800; font-size:14px; color:var(--txt);">{{ p.name }}</div>
+            <div style="font-size:12px; color:var(--mut); line-height:1.4; margin-top:2px;">{{ p.desc }}</div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+
+    <!-- ===== AI TAVSIYA LOTLAR ===== -->
+    <div style="display:flex; align-items:center; gap:10px; margin:34px 0 4px;">
+      <h2 style="font-family:'Manrope'; font-weight:800; font-size:21px; color:var(--txt); margin:0; letter-spacing:-0.02em;">AI tavsiya qiladigan lotlar</h2>
+      <a href="Lotlar.dc.html" style="margin-left:auto; font-size:13.5px; font-weight:700;">Barchasini ko‘rish →</a>
+    </div>
+    <div style="display:flex; align-items:center; gap:7px; margin-bottom:14px;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 3l1.6 4.2L17.8 8.8 13.6 10.4 12 14.6 10.4 10.4 6.2 8.8 10.4 7.2z" fill="#6E3BF0"></path></svg>
+      <span style="font-size:12.5px; color:#6E3BF0; font-weight:600;">Siz avtomobillarni ko‘p ko‘rgansiz — shunga mos tanlov</span>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:14px;">
+      <sc-for list="{{ aiLots }}" as="lot" hint-placeholder-count="4">
+        <article style="background:var(--card); border:1px solid var(--line); border-radius:16px; overflow:hidden; display:flex; flex-direction:column;">
+          <div style="position:relative; height:138px; background:{{ lot.grad }}; display:flex; align-items:center; justify-content:center;">
+            <div style="position:absolute; inset:0; opacity:0.16; display:flex; align-items:center; justify-content:center;">{{ lot.icon }}</div>
+            <div style="position:absolute; top:10px; left:10px; display:flex; gap:6px;">
+              <sc-if value="{{ lot.hasDisc }}" hint-placeholder-val="{{ false }}"><span style="padding:5px 9px; border-radius:8px; background:#E5484D; color:#fff; font-size:11.5px; font-weight:800;">{{ lot.discLabel }}</span></sc-if>
+              <sc-if value="{{ lot.hasInst }}" hint-placeholder-val="{{ false }}"><span style="padding:5px 9px; border-radius:8px; background:rgba(255,255,255,0.94); color:#0C1A2E; font-size:11px; font-weight:600;">Muddatli to‘lov</span></sc-if>
+            </div>
+            <button onClick="{{ lot.onFav }}" style="position:absolute; top:8px; right:8px; width:30px; height:30px; border-radius:8px; border:none; background:rgba(255,255,255,0.92); display:flex; align-items:center; justify-content:center; cursor:pointer;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="{{ lot.heartFill }}"><path d="M12 20s-7-4.5-9.2-8.5C1.2 8.3 2.8 5 6 5c2 0 3.2 1.3 4 2.4C10.8 6.3 12 5 14 5c3.2 0 4.8 3.3 3.2 6.5C19 15.5 12 20 12 20z" stroke="{{ lot.heartStroke }}" stroke-width="1.7"></path></svg>
+            </button>
+            <sc-if value="{{ lot.hasArea }}" hint-placeholder-val="{{ false }}"><span style="position:absolute; bottom:10px; left:10px; padding:5px 10px; border-radius:8px; background:rgba(12,26,46,0.62); color:#fff; font-size:11.5px; font-weight:700;">{{ lot.area }}</span></sc-if>
+          </div>
+          <div style="padding:12px 13px 14px; display:flex; flex-direction:column; flex:1;">
+            <div style="display:flex; align-items:center; justify-content:space-between;">
+              <span style="font-size:11.5px; color:var(--mut); font-weight:600;">{{ lot.lotNum }}</span>
+              <span style="display:flex; align-items:center; gap:4px; font-size:11.5px; color:var(--mut); font-weight:600;">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" stroke="#A6B2C2" stroke-width="1.7"></path><circle cx="12" cy="12" r="2.8" stroke="#A6B2C2" stroke-width="1.7"></circle></svg>
+                {{ lot.views }}
+              </span>
+            </div>
+            <div style="font-family:'Manrope'; font-weight:700; font-size:14.5px; color:var(--txt); line-height:1.25; margin-top:7px;">{{ lot.title }}</div>
+            <div style="display:flex; align-items:flex-start; gap:6px; margin-top:8px;">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" style="flex:0 0 auto; margin-top:1px;"><path d="M12 21s7-6 7-11a7 7 0 10-14 0c0 5 7 11 7 11z" stroke="#8893A4" stroke-width="1.7"></path><circle cx="12" cy="10" r="2.3" stroke="#8893A4" stroke-width="1.7"></circle></svg>
+              <span style="font-size:12px; color:var(--txt3); line-height:1.4;">{{ lot.addr }}</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:6px; margin-top:6px;">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" style="flex:0 0 auto;"><rect x="3.5" y="5" width="17" height="16" rx="3" stroke="#8893A4" stroke-width="1.7"></rect><path d="M3.5 9.5h17M8 3v4M16 3v4M9 15l2 2 4-4" stroke="#8893A4" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              <span style="font-size:12px; color:var(--txt3);">{{ lot.dt }}</span>
+            </div>
+            <div style="display:flex; align-items:baseline; gap:8px; margin-top:10px; flex-wrap:wrap;">
+              <span style="font-family:'Manrope'; font-weight:800; font-size:16.5px; color:#0A65CC; letter-spacing:-0.01em; white-space:nowrap;">{{ lot.priceCurFmt }}</span>
+              <sc-if value="{{ lot.hasDisc }}" hint-placeholder-val="{{ false }}"><span style="font-size:12px; color:var(--mut); text-decoration:line-through; white-space:nowrap;">{{ lot.priceStartFmt }}</span></sc-if>
+            </div>
+            <sc-if value="{{ lot.expanded }}" hint-placeholder-val="{{ false }}">
+              <div style="margin-top:10px; padding:10px; border-radius:10px; background:var(--chip); border:1px solid var(--line2);">
+                <sc-for list="{{ lot.pros }}" as="p" hint-placeholder-count="2">
+                  <div style="display:flex; align-items:flex-start; gap:6px; margin-bottom:6px;">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" style="flex:0 0 auto; margin-top:1px;"><circle cx="12" cy="12" r="10" fill="#E7F6EE"></circle><path d="M7.5 12.2l3 3 6-6.4" stroke="#137A3E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                    <span style="font-size:11.5px; color:var(--txt2); line-height:1.4;">{{ p }}</span>
+                  </div>
+                </sc-for>
+                <sc-for list="{{ lot.cons }}" as="c" hint-placeholder-count="1">
+                  <div style="display:flex; align-items:flex-start; gap:6px; margin-bottom:2px;">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" style="flex:0 0 auto; margin-top:1px;"><circle cx="12" cy="12" r="10" fill="#FBF0E2"></circle><path d="M12 7.5v5.5M12 16h.01" stroke="#C77A12" stroke-width="2" stroke-linecap="round"></path></svg>
+                    <span style="font-size:11.5px; color:var(--txt2); line-height:1.4;">{{ c }}</span>
+                  </div>
+                </sc-for>
+              </div>
+            </sc-if>
+            <div style="display:flex; gap:7px; margin-top:auto; padding-top:12px;">
+              <button onClick="{{ lot.onExpand }}" title="AI xulosa" style="flex:0 0 auto; width:38px; height:38px; border-radius:10px; border:none; background:rgba(110,59,240,0.1); display:flex; align-items:center; justify-content:center; cursor:pointer;">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M12 3l1.8 4.7L18.5 9.5 13.8 11.3 12 16l-1.8-4.7L5.5 9.5 10.2 7.7z" fill="#6E3BF0"></path><circle cx="18.5" cy="17" r="1.6" fill="#6E3BF0"></circle></svg>
+              </button>
+              <button onClick="{{ goDetails }}" style="flex:1; height:38px; border-radius:10px; border:none; background:var(--chip); color:var(--txt); font-size:12.5px; font-weight:600; cursor:pointer;">Batafsil</button>
+              <button style="flex:1; height:38px; border-radius:10px; border:none; background:#0A65CC; color:#fff; font-size:12.5px; font-weight:700; cursor:pointer;">Ariza berish</button>
+            </div>
+          </div>
+        </article>
+      </sc-for>
+    </div>
+
+    <!-- ===== CHEGIRMADAGI LOTLAR ===== -->
+    <div style="display:flex; align-items:center; gap:10px; margin:34px 0 14px;">
+      <h2 style="font-family:'Manrope'; font-weight:800; font-size:21px; color:var(--txt); margin:0; letter-spacing:-0.02em;">Boshlang‘ich narxi pasaytirilgan lotlar</h2>
+      <a href="Lotlar.dc.html" style="margin-left:auto; font-size:13.5px; font-weight:700;">Barchasini ko‘rish →</a>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:14px;">
+      <sc-for list="{{ discLots }}" as="lot" hint-placeholder-count="4">
+        <article style="background:var(--card); border:1px solid var(--line); border-radius:16px; overflow:hidden; display:flex; flex-direction:column;">
+          <div style="position:relative; height:138px; background:{{ lot.grad }}; display:flex; align-items:center; justify-content:center;">
+            <div style="position:absolute; inset:0; opacity:0.16; display:flex; align-items:center; justify-content:center;">{{ lot.icon }}</div>
+            <div style="position:absolute; top:10px; left:10px; display:flex; gap:6px;">
+              <span style="padding:5px 9px; border-radius:8px; background:#E5484D; color:#fff; font-size:11.5px; font-weight:800;">{{ lot.discLabel }}</span>
+              <sc-if value="{{ lot.hasInst }}" hint-placeholder-val="{{ false }}"><span style="padding:5px 9px; border-radius:8px; background:rgba(255,255,255,0.94); color:#0C1A2E; font-size:11px; font-weight:600;">Muddatli to‘lov</span></sc-if>
+            </div>
+            <button onClick="{{ lot.onFav }}" style="position:absolute; top:8px; right:8px; width:30px; height:30px; border-radius:8px; border:none; background:rgba(255,255,255,0.92); display:flex; align-items:center; justify-content:center; cursor:pointer;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="{{ lot.heartFill }}"><path d="M12 20s-7-4.5-9.2-8.5C1.2 8.3 2.8 5 6 5c2 0 3.2 1.3 4 2.4C10.8 6.3 12 5 14 5c3.2 0 4.8 3.3 3.2 6.5C19 15.5 12 20 12 20z" stroke="{{ lot.heartStroke }}" stroke-width="1.7"></path></svg>
+            </button>
+            <sc-if value="{{ lot.hasArea }}" hint-placeholder-val="{{ false }}"><span style="position:absolute; bottom:10px; left:10px; padding:5px 10px; border-radius:8px; background:rgba(12,26,46,0.62); color:#fff; font-size:11.5px; font-weight:700;">{{ lot.area }}</span></sc-if>
+          </div>
+          <div style="padding:12px 13px 14px; display:flex; flex-direction:column; flex:1;">
+            <div style="display:flex; align-items:center; justify-content:space-between;">
+              <span style="font-size:11.5px; color:var(--mut); font-weight:600;">{{ lot.lotNum }}</span>
+              <span style="display:flex; align-items:center; gap:4px; font-size:11.5px; color:var(--mut); font-weight:600;">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" stroke="#A6B2C2" stroke-width="1.7"></path><circle cx="12" cy="12" r="2.8" stroke="#A6B2C2" stroke-width="1.7"></circle></svg>
+                {{ lot.views }}
+              </span>
+            </div>
+            <div style="font-family:'Manrope'; font-weight:700; font-size:14.5px; color:var(--txt); line-height:1.25; margin-top:7px;">{{ lot.title }}</div>
+            <div style="display:flex; align-items:flex-start; gap:6px; margin-top:8px;">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" style="flex:0 0 auto; margin-top:1px;"><path d="M12 21s7-6 7-11a7 7 0 10-14 0c0 5 7 11 7 11z" stroke="#8893A4" stroke-width="1.7"></path><circle cx="12" cy="10" r="2.3" stroke="#8893A4" stroke-width="1.7"></circle></svg>
+              <span style="font-size:12px; color:var(--txt3); line-height:1.4;">{{ lot.addr }}</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:6px; margin-top:6px;">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" style="flex:0 0 auto;"><rect x="3.5" y="5" width="17" height="16" rx="3" stroke="#8893A4" stroke-width="1.7"></rect><path d="M3.5 9.5h17M8 3v4M16 3v4M9 15l2 2 4-4" stroke="#8893A4" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              <span style="font-size:12px; color:var(--txt3);">{{ lot.dt }}</span>
+            </div>
+            <div style="display:flex; align-items:baseline; gap:8px; margin-top:10px; flex-wrap:wrap;">
+              <span style="font-family:'Manrope'; font-weight:800; font-size:16.5px; color:#0A65CC; letter-spacing:-0.01em; white-space:nowrap;">{{ lot.priceCurFmt }}</span>
+              <span style="font-size:12px; color:var(--mut); text-decoration:line-through; white-space:nowrap;">{{ lot.priceStartFmt }}</span>
+            </div>
+            <div style="display:flex; gap:7px; margin-top:auto; padding-top:12px;">
+              <button onClick="{{ lot.onExpand }}" title="AI xulosa" style="flex:0 0 auto; width:38px; height:38px; border-radius:10px; border:none; background:rgba(110,59,240,0.1); display:flex; align-items:center; justify-content:center; cursor:pointer;">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M12 3l1.8 4.7L18.5 9.5 13.8 11.3 12 16l-1.8-4.7L5.5 9.5 10.2 7.7z" fill="#6E3BF0"></path><circle cx="18.5" cy="17" r="1.6" fill="#6E3BF0"></circle></svg>
+              </button>
+              <button onClick="{{ goDetails }}" style="flex:1; height:38px; border-radius:10px; border:none; background:var(--chip); color:var(--txt); font-size:12.5px; font-weight:600; cursor:pointer;">Batafsil</button>
+              <button style="flex:1; height:38px; border-radius:10px; border:none; background:#0A65CC; color:#fff; font-size:12.5px; font-weight:700; cursor:pointer;">Ariza berish</button>
+            </div>
+          </div>
+        </article>
+      </sc-for>
+    </div>
+
+    <!-- ===== YANGILIKLAR ===== -->
+    <div style="display:flex; align-items:center; gap:10px; margin:34px 0 14px;">
+      <h2 style="font-family:'Manrope'; font-weight:800; font-size:21px; color:var(--txt); margin:0; letter-spacing:-0.02em;">Yangilik va e‘lonlar</h2>
+      <a href="#" style="margin-left:auto; font-size:13.5px; font-weight:700;">Barchasini ko‘rish →</a>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:14px;">
+      <sc-for list="{{ news }}" as="n" hint-placeholder-count="4">
+        <article style="background:var(--card); border:1px solid var(--line); border-radius:16px; overflow:hidden; cursor:pointer;">
+          <div style="height:110px; background:{{ n.grad }}; display:flex; align-items:center; justify-content:center;">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" style="opacity:0.5;"><path d="M4 6h16M4 10h16M4 14h10M4 18h7" stroke="#fff" stroke-width="1.8" stroke-linecap="round"></path></svg>
+          </div>
+          <div style="padding:13px 14px 15px;">
+            <div style="display:flex; align-items:center; gap:10px; font-size:11.5px; color:var(--mut); font-weight:600;">
+              <span>{{ n.date }}</span>
+              <span style="display:flex; align-items:center; gap:4px;">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" stroke="#A6B2C2" stroke-width="1.7"></path><circle cx="12" cy="12" r="2.8" stroke="#A6B2C2" stroke-width="1.7"></circle></svg>
+                {{ n.views }}
+              </span>
+            </div>
+            <div style="font-size:13px; font-weight:600; color:var(--txt); line-height:1.45; margin-top:8px;">{{ n.title }}</div>
+          </div>
+        </article>
+      </sc-for>
+    </div>
+
+    <!-- ===== STATISTIKA ===== -->
+    <div style="margin-top:34px; border-radius:20px; background:linear-gradient(120deg,#0C1A2E,#10294A); padding:28px; color:#fff; position:relative; overflow:hidden;">
+      <div style="position:absolute; top:-80px; right:-60px; width:320px; height:320px; border-radius:50%; background:radial-gradient(circle, rgba(110,59,240,0.4), transparent 65%);"></div>
+      <div style="font-family:'Manrope'; font-weight:800; font-size:19px; letter-spacing:-0.01em; position:relative;">Elektron auksionlar statistikasi</div>
+      <div style="font-size:13px; color:#9FB1C7; margin-top:4px; position:relative;">Platformada o‘tkazilgan, rejalashtirilgan va yakunlangan auksionlar</div>
+      <div style="display:grid; grid-template-columns:repeat(6,1fr); gap:16px; margin-top:22px; position:relative;">
+        <sc-for list="{{ stats }}" as="s" hint-placeholder-count="6">
+          <div>
+            <div style="font-family:'Manrope'; font-weight:800; font-size:22px; letter-spacing:-0.02em;">{{ s.value }}</div>
+            <div style="font-size:12px; color:#9FB1C7; margin-top:3px;">{{ s.label }}</div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+
+    <!-- ===== FAQ ===== -->
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:22px; margin-top:34px; align-items:start;">
+      <div>
+        <h2 style="font-family:'Manrope'; font-weight:800; font-size:21px; color:var(--txt); margin:0 0 14px; letter-spacing:-0.02em;">Foydalanish bo‘yicha yo‘riqnoma</h2>
+        <div style="display:flex; flex-direction:column; gap:9px;">
+          <sc-for list="{{ faqs }}" as="f" hint-placeholder-count="6">
+            <div style="border-radius:13px; background:var(--card); border:1px solid var(--line); overflow:hidden;">
+              <button onClick="{{ f.onToggle }}" style="width:100%; display:flex; align-items:center; gap:10px; padding:14px 16px; border:none; background:none; cursor:pointer; text-align:left;">
+                <span style="flex:1; font-size:13.5px; font-weight:600; color:{{ f.qColor }};">{{ f.q }}</span>
+                <span style="flex:0 0 auto; width:24px; height:24px; border-radius:7px; background:var(--chip); display:flex; align-items:center; justify-content:center;">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" style="transform:{{ f.rot }}; transition:transform .2s;"><path d="M12 5v14M5 12h14" stroke="#0A65CC" stroke-width="2" stroke-linecap="round"></path></svg>
+                </span>
+              </button>
+              <sc-if value="{{ f.open }}" hint-placeholder-val="{{ false }}">
+                <div style="padding:0 16px 15px; font-size:13px; color:var(--txt3); line-height:1.55;">{{ f.a }}</div>
+              </sc-if>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+      <div style="border-radius:20px; background:var(--card); border:1px solid var(--line); padding:22px; display:flex; flex-direction:column; gap:14px;">
+        <div style="font-family:'Manrope'; font-weight:800; font-size:16px; color:var(--txt);">Video qo‘llanma</div>
+        <div style="border-radius:14px; background:linear-gradient(135deg,#15294A,#0C1A2E); height:250px; display:flex; align-items:center; justify-content:center; position:relative;">
+          <button style="width:62px; height:62px; border-radius:50%; border:none; background:rgba(255,255,255,0.94); display:flex; align-items:center; justify-content:center; cursor:pointer; box-shadow:0 10px 30px rgba(8,18,34,0.4);">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M8 5.5v13l11-6.5-11-6.5z" fill="#0A65CC"></path></svg>
+          </button>
+        </div>
+        <div style="font-size:13px; color:var(--txt3); line-height:1.5;">Platformadan foydalanish, ariza berish va auksionda qatnashish bo‘yicha 5 daqiqalik video.</div>
+      </div>
+    </div>
+
+    <!-- ===== HUDUDIY VAKILLAR ===== -->
+    <h2 style="font-family:'Manrope'; font-weight:800; font-size:21px; color:var(--txt); margin:34px 0 4px; letter-spacing:-0.02em; text-align:center;">Hududiy vakillar</h2>
+    <div style="font-size:13px; color:var(--mut); text-align:center; margin-bottom:16px;">Hududiy vakillarning mas‘ul shaxslari va manzillari</div>
+    <div style="display:grid; grid-template-columns:1fr 1.15fr; gap:22px; align-items:start; border-radius:20px; background:var(--card); border:1px solid var(--line); padding:22px;">
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:2px 18px;">
+        <sc-for list="{{ regions }}" as="r" hint-placeholder-count="14">
+          <button onClick="{{ r.onClick }}" style="display:flex; align-items:center; gap:9px; padding:9px 11px; border-radius:9px; border:none; background:{{ r.bg }}; cursor:pointer; text-align:left;">
+            <span style="width:7px; height:7px; border-radius:50%; background:{{ r.dot }}; flex:0 0 auto;"></span>
+            <span style="font-size:13px; font-weight:600; color:{{ r.color }};">{{ r.name }}</span>
+          </button>
+        </sc-for>
+      </div>
+      <div style="border-radius:16px; background:var(--chip); border:1px solid var(--line2); padding:20px;">
+        <div style="font-family:'Manrope'; font-weight:800; font-size:16px; color:var(--txt); margin-bottom:14px;">{{ activeRegionName }}</div>
+        <div style="display:flex; flex-direction:column; gap:11px;">
+          <div style="display:flex; align-items:flex-start; gap:10px;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="flex:0 0 auto; margin-top:1px;"><circle cx="12" cy="8" r="3.5" stroke="#0A65CC" stroke-width="1.7"></circle><path d="M5 20c1-3.5 3.8-5 7-5s6 1.5 7 5" stroke="#0A65CC" stroke-width="1.7" stroke-linecap="round"></path></svg>
+            <div><div style="font-size:11.5px; color:var(--mut); font-weight:600;">Mas‘ul shaxs</div><div style="font-size:13.5px; color:var(--txt); font-weight:600; margin-top:1px;">{{ regionPerson }}</div></div>
+          </div>
+          <div style="display:flex; align-items:flex-start; gap:10px;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="flex:0 0 auto; margin-top:1px;"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z" stroke="#0A65CC" stroke-width="1.7" stroke-linejoin="round"></path></svg>
+            <div><div style="font-size:11.5px; color:var(--mut); font-weight:600;">Telefon</div><div style="font-size:13.5px; color:var(--txt); font-weight:600; margin-top:1px;">{{ regionPhone }}</div></div>
+          </div>
+          <div style="display:flex; align-items:flex-start; gap:10px;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="flex:0 0 auto; margin-top:1px;"><circle cx="12" cy="12" r="8.5" stroke="#0A65CC" stroke-width="1.7"></circle><path d="M12 7.5V12l3 2" stroke="#0A65CC" stroke-width="1.7" stroke-linecap="round"></path></svg>
+            <div><div style="font-size:11.5px; color:var(--mut); font-weight:600;">Ish vaqti</div><div style="font-size:13.5px; color:var(--txt); font-weight:600; margin-top:1px;">Dushanba – Juma, 09:00 – 18:00</div></div>
+          </div>
+          <div style="display:flex; align-items:flex-start; gap:10px;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="flex:0 0 auto; margin-top:1px;"><path d="M12 21s7-6 7-11a7 7 0 10-14 0c0 5 7 11 7 11z" stroke="#0A65CC" stroke-width="1.7"></path><circle cx="12" cy="10" r="2.4" stroke="#0A65CC" stroke-width="1.7"></circle></svg>
+            <div><div style="font-size:11.5px; color:var(--mut); font-weight:600;">Manzil</div><div style="font-size:13.5px; color:var(--txt); font-weight:600; margin-top:1px; line-height:1.45;">{{ regionAddr }}</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== MOBILE APP CTA ===== -->
+    <div style="margin:34px 0 0; border-radius:20px; background:var(--card); border:1px solid var(--line); padding:30px 32px; display:flex; align-items:center; gap:30px;">
+      <div style="flex:1;">
+        <div style="font-family:'Manrope'; font-weight:800; font-size:22px; color:var(--txt); letter-spacing:-0.02em; line-height:1.25;">Bizni mobil ilovamiz orqali ko‘proq qulay imkoniyatlarga ega bo‘ling</div>
+        <div style="font-size:13.5px; color:var(--txt3); margin-top:8px; max-width:480px; line-height:1.5;">Onlayn auksionlarni endi mobil ilovada boshqaring. Yuklab oling va onlayn savdolarni o‘tkazib yubormang.</div>
+        <div style="display:flex; gap:10px; margin-top:16px;">
+          <button style="display:flex; align-items:center; gap:8px; height:44px; padding:0 18px; border:none; border-radius:11px; background:#0C1A2E; color:#fff; font-size:13px; font-weight:700; cursor:pointer;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M16.5 3.5c-1 .1-2.2.7-2.9 1.6-.6.8-1.1 1.9-.9 3 1.1.1 2.2-.6 2.9-1.4.7-.9 1.1-2 1-3.2zM19.4 17.2c-.5 1.2-.8 1.7-1.5 2.7-.9 1.4-2.2 3.2-3.8 3.2-1.4 0-1.8-.9-3.7-.9s-2.4.9-3.7.9c-1.6 0-2.8-1.6-3.8-3-2.6-4-2.9-8.7-1.3-11.2 1.1-1.8 2.9-2.8 4.6-2.8 1.7 0 2.8 1 4.2 1 1.4 0 2.2-1 4.2-1 1.5 0 3.1.8 4.2 2.2-3.7 2-3.1 7.3.6 8.9z" fill="#fff"></path></svg>
+            App Store
+          </button>
+          <button style="display:flex; align-items:center; gap:8px; height:44px; padding:0 18px; border:none; border-radius:11px; background:#0C1A2E; color:#fff; font-size:13px; font-weight:700; cursor:pointer;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M4 3.5l12 8.5-12 8.5v-17z" fill="#fff"></path><path d="M16 12l4-2.8v5.6L16 12z" fill="#fff" opacity="0.7"></path></svg>
+            Google Play
+          </button>
+        </div>
+      </div>
+      <div style="flex:0 0 auto; width:132px; height:132px; border-radius:16px; background:var(--chip); border:1px solid var(--line); display:flex; align-items:center; justify-content:center;">
+        <svg width="86" height="86" viewBox="0 0 44 44" fill="none">
+          <rect x="2" y="2" width="12" height="12" rx="1.5" stroke="var(--txt)" stroke-width="2.4"></rect><rect x="6" y="6" width="4" height="4" fill="var(--txt)"></rect>
+          <rect x="30" y="2" width="12" height="12" rx="1.5" stroke="var(--txt)" stroke-width="2.4"></rect><rect x="34" y="6" width="4" height="4" fill="var(--txt)"></rect>
+          <rect x="2" y="30" width="12" height="12" rx="1.5" stroke="var(--txt)" stroke-width="2.4"></rect><rect x="6" y="34" width="4" height="4" fill="var(--txt)"></rect>
+          <path d="M20 2h4v4h-4zM26 8h4v4h-4zM20 14h4v4h-4zM30 20h4v4h-4zM38 20h4v4h-4zM20 26h4v4h-4zM26 32h4v4h-4zM34 30h4v4h-4zM20 38h4v4h-4zM38 36h4v4h-4zM2 20h4v4H2zM10 20h4v4h-4zM14 26h4v4h-4z" fill="var(--txt)"></path>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== AI XULOSA MODAL ===== -->
+  <sc-if value="{{ aiModalOpen }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closeModal }}" style="position:fixed; inset:0; z-index:70; background:rgba(8,18,34,0.55); backdrop-filter:blur(3px); display:flex; align-items:center; justify-content:center; padding:28px;">
+      <div onClick="{{ stopClick }}" class="lt-scroll" style="width:600px; max-width:100%; max-height:86vh; overflow-y:auto; background:var(--card); border-radius:20px; box-shadow:0 30px 80px rgba(8,18,34,0.45);">
+        <!-- modal header -->
+        <div style="position:sticky; top:0; z-index:2; padding:18px 22px; background:linear-gradient(135deg,#0C1A2E,#15294A); color:#fff; display:flex; align-items:center; gap:13px;">
+          <div style="width:40px; height:40px; border-radius:12px; background:linear-gradient(135deg,#0A65CC,#6E3BF0); display:flex; align-items:center; justify-content:center; flex:0 0 auto;">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M12 3l1.8 4.7L18.5 9.5 13.8 11.3 12 16l-1.8-4.7L5.5 9.5 10.2 7.7z" fill="#fff"></path><circle cx="18.5" cy="17" r="1.6" fill="#fff"></circle></svg>
+          </div>
+          <div style="flex:1; min-width:0;">
+            <div style="font-family:'Manrope'; font-weight:800; font-size:15.5px;">AI xulosa</div>
+            <div style="font-size:12.5px; color:#9FB1C7; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ mTitle }} · {{ mNum }}</div>
+          </div>
+          <button onClick="{{ closeModal }}" style="flex:0 0 auto; width:34px; height:34px; border-radius:9px; border:none; background:rgba(255,255,255,0.12); cursor:pointer; display:flex; align-items:center; justify-content:center;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="#fff" stroke-width="2" stroke-linecap="round"></path></svg>
+          </button>
+        </div>
+
+        <div style="padding:20px 22px 22px;">
+          <!-- specs -->
+          <div style="font-family:'Manrope'; font-weight:700; font-size:13px; color:var(--txt); margin-bottom:10px;">Asosiy ma‘lumotlar</div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <sc-for list="{{ mSpecs }}" as="s" hint-placeholder-count="6">
+              <div style="display:flex; flex-direction:column; gap:2px; padding:10px 12px; border-radius:10px; background:var(--chip); border:1px solid var(--line2);">
+                <span style="font-size:11px; color:var(--mut); font-weight:600;">{{ s.k }}</span>
+                <span style="font-size:13px; color:var(--txt); font-weight:600;">{{ s.v }}</span>
+              </div>
+            </sc-for>
+          </div>
+
+          <!-- legal status -->
+          <div style="font-family:'Manrope'; font-weight:700; font-size:13px; color:var(--txt); margin:18px 0 10px;">Huquqiy holat</div>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <div style="display:flex; align-items:flex-start; gap:10px; padding:12px 13px; border-radius:11px; background:{{ mFineBg }};">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="flex:0 0 auto; margin-top:1px;"><rect x="4" y="4" width="16" height="16" rx="3" stroke="{{ mFineColor }}" stroke-width="1.7"></rect><path d="M8.5 9.5h7M8.5 13h7M8.5 16.5h4" stroke="{{ mFineColor }}" stroke-width="1.7" stroke-linecap="round"></path></svg>
+              <div>
+                <div style="font-size:12.5px; font-weight:800; color:{{ mFineColor }};">Jarimalar</div>
+                <div style="font-size:12.5px; color:#3A4658; line-height:1.5; margin-top:2px;">{{ mFineText }}</div>
+              </div>
+            </div>
+            <div style="display:flex; align-items:flex-start; gap:10px; padding:12px 13px; border-radius:11px; background:{{ mBanBg }};">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="flex:0 0 auto; margin-top:1px;"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z" stroke="{{ mBanColor }}" stroke-width="1.7" stroke-linejoin="round"></path></svg>
+              <div>
+                <div style="font-size:12.5px; font-weight:800; color:{{ mBanColor }};">Taqiq / hibs holati</div>
+                <div style="font-size:12.5px; color:#3A4658; line-height:1.5; margin-top:2px;">{{ mBanText }}</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- pros / cons -->
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:18px;">
+            <div>
+              <div style="font-family:'Manrope'; font-weight:700; font-size:13px; color:#137A3E; margin-bottom:8px;">Ijobiy tomonlari</div>
+              <sc-for list="{{ mPros }}" as="p" hint-placeholder-count="2">
+                <div style="display:flex; align-items:flex-start; gap:7px; margin-bottom:7px;">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="flex:0 0 auto; margin-top:1px;"><circle cx="12" cy="12" r="10" fill="#E7F6EE"></circle><path d="M7.5 12.2l3 3 6-6.4" stroke="#137A3E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                  <span style="font-size:12.5px; color:var(--txt2); line-height:1.45;">{{ p }}</span>
+                </div>
+              </sc-for>
+            </div>
+            <div>
+              <div style="font-family:'Manrope'; font-weight:700; font-size:13px; color:#C77A12; margin-bottom:8px;">E‘tibor bering</div>
+              <sc-for list="{{ mCons }}" as="c" hint-placeholder-count="1">
+                <div style="display:flex; align-items:flex-start; gap:7px; margin-bottom:7px;">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="flex:0 0 auto; margin-top:1px;"><circle cx="12" cy="12" r="10" fill="#FBF0E2"></circle><path d="M12 7.5v5.5M12 16h.01" stroke="#C77A12" stroke-width="2" stroke-linecap="round"></path></svg>
+                  <span style="font-size:12.5px; color:var(--txt2); line-height:1.45;">{{ c }}</span>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+
+          <!-- summary -->
+          <div style="margin-top:14px; padding:15px; border-radius:13px; background:linear-gradient(135deg,#15294A,#0C1A2E); color:#fff;">
+            <div style="display:flex; align-items:center; gap:7px; margin-bottom:8px;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 4l1.3 3.5L17 8.7 13.3 10 12 13.6 10.7 10 7 8.7 10.7 7.5z" fill="#B79CFF"></path></svg>
+              <span style="font-family:'Manrope'; font-weight:700; font-size:13px;">AI yakuniy xulosa</span>
+            </div>
+            <p style="font-size:12.5px; line-height:1.6; color:#C2CFE0; margin:0;">{{ mSummary }}</p>
+          </div>
+
+          <div style="font-size:11px; color:var(--mut); line-height:1.5; margin-top:12px;">AI xulosasi ochiq ma‘lumotlar asosida shakllantirildi va tavsiya xarakteriga ega. Yakuniy qaror qabul qilishdan oldin rasmiy hujjatlarni tekshiring.</div>
+
+          <div style="display:flex; gap:9px; margin-top:16px;">
+            <button onClick="{{ closeModal }}" style="flex:0 0 auto; height:44px; padding:0 18px; border-radius:12px; border:none; background:var(--chip); color:var(--txt); font-size:13.5px; font-weight:600; cursor:pointer;">Yopish</button>
+            <div style="flex:1; display:flex; align-items:center; justify-content:flex-end; gap:9px;">
+              <span style="font-family:'Manrope'; font-weight:800; font-size:16px; color:#0A65CC;">{{ mPrice }}</span>
+              <button style="height:44px; padding:0 22px; border-radius:12px; border:none; background:#0A65CC; color:#fff; font-size:13.5px; font-weight:700; cursor:pointer;">Ariza berish</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ===== AI FAB ===== -->
+  <button onClick="{{ openAI }}" style="position:fixed; bottom:26px; right:26px; z-index:45; display:flex; align-items:center; gap:10px; height:54px; padding:0 20px 0 18px; border:none; border-radius:16px; background:{{ aiGrad }}; color:#fff; font-size:14.5px; font-weight:700; cursor:pointer; box-shadow:0 12px 34px rgba(110,59,240,0.42); animation:lt-pulse 2.6s infinite;">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 3l1.8 4.7L18.5 9.5 13.8 11.3 12 16l-1.8-4.7L5.5 9.5 10.2 7.7z" fill="#fff"/><circle cx="18.5" cy="17" r="1.6" fill="#fff"/></svg>
+    AI yordamchi
+  </button>
+
+  <!-- ===== AI ASSISTANT PANEL ===== -->
+  <sc-if value="{{ aiOpen }}" hint-placeholder-val="{{ false }}">
+    <sc-if value="{{ aiIsModal }}" hint-placeholder-val="{{ false }}">
+      <div onClick="{{ closeAI }}" style="position:fixed; inset:0; z-index:60; background:rgba(8,18,34,0.45); backdrop-filter:blur(2px);"></div>
+    </sc-if>
+    <div style="position:fixed; top:{{ aiTop }}; right:{{ aiRight }}; bottom:{{ aiBottom }}; left:{{ aiLeft }}; width:{{ aiW }}; height:{{ aiH }}; transform:{{ aiTransform }}; z-index:61; background:var(--bg); display:flex; flex-direction:column; box-shadow:0 24px 70px rgba(8,18,34,0.4); border-radius:{{ aiRad }}; overflow:hidden;">
+      <!-- header -->
+      <div style="padding:14px 16px; background:linear-gradient(135deg,#0C1A2E,#15294A); color:#fff; display:flex; align-items:center; gap:11px; flex:0 0 auto;">
+        <div style="width:36px; height:36px; border-radius:11px; background:{{ aiGrad }}; display:flex; align-items:center; justify-content:center; flex:0 0 auto;">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M12 3l1.8 4.7L18.5 9.5 13.8 11.3 12 16l-1.8-4.7L5.5 9.5 10.2 7.7z" fill="#fff"/><circle cx="18.5" cy="17" r="1.6" fill="#fff"/></svg>
+        </div>
+        <div style="flex:1; min-width:0;">
+          <div style="font-family:'Manrope'; font-weight:700; font-size:14px;">E&#8209;Auksion AI</div>
+          <div style="font-size:11.5px; color:#9FB1C7; display:flex; align-items:center; gap:5px;"><span style="width:6px; height:6px; border-radius:50%; background:#34D399;"></span>Onlayn &middot; lotlarni biladi</div>
+        </div>
+        <button onClick="{{ setAiMini }}" title="Kichik oyna" style="width:30px; height:30px; border-radius:8px; border:none; background:{{ aiMiniBtnBg }}; cursor:pointer; display:flex; align-items:center; justify-content:center;">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><rect x="9" y="9" width="11" height="11" rx="2" stroke="#fff" stroke-width="1.8"/></svg>
+        </button>
+        <button onClick="{{ setAiSide }}" title="Yon panel (to'liq balandlik)" style="width:30px; height:30px; border-radius:8px; border:none; background:{{ aiSideBtnBg }}; cursor:pointer; display:flex; align-items:center; justify-content:center;">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="2.5" stroke="#fff" stroke-width="1.8"/><path d="M14 3v18" stroke="#fff" stroke-width="1.8"/></svg>
+        </button>
+        <button onClick="{{ setAiModal }}" title="Katta oyna (modal)" style="width:30px; height:30px; border-radius:8px; border:none; background:{{ aiModalBtnBg }}; cursor:pointer; display:flex; align-items:center; justify-content:center;">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button onClick="{{ closeAI }}" style="width:30px; height:30px; border-radius:8px; border:none; background:rgba(255,255,255,0.12); color:#fff; cursor:pointer; display:flex; align-items:center; justify-content:center;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+
+      <!-- tabs -->
+      <div style="display:flex; align-items:center; gap:2px; padding:0 10px; background:var(--card); border-bottom:1px solid var(--line); flex:0 0 auto;">
+        <sc-for list="{{ aiTabs }}" as="t" hint-placeholder-count="3">
+          <button onClick="{{ t.onClick }}" style="padding:10px 13px 11px; border:none; border-bottom:{{ t.brd }}; background:none; color:{{ t.color }}; font-size:13px; font-weight:700; cursor:pointer; margin-bottom:-1px;">{{ t.label }}</button>
+        </sc-for>
+        <button onClick="{{ newChat }}" style="margin-left:auto; display:flex; align-items:center; gap:5px; height:30px; padding:0 11px; border-radius:8px; border:1px solid var(--line); background:var(--card); color:#0A65CC; font-size:12px; font-weight:700; cursor:pointer;">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="#0A65CC" stroke-width="2.2" stroke-linecap="round"/></svg>
+          Yangi suhbat
+        </button>
+      </div>
+
+      <!-- TAB: CHAT -->
+      <sc-if value="{{ aiTabChat }}" hint-placeholder-val="{{ true }}">
+        <div class="lt-scroll" style="flex:1; overflow-y:auto; padding:14px; display:flex; flex-direction:column; gap:12px;">
+          <sc-for list="{{ aiMessages }}" as="m" hint-placeholder-count="1">
+            <div style="display:flex; {{ m.justify }}">
+              <div style="max-width:86%; padding:10px 13px; border-radius:{{ m.radius }}; background:{{ m.bg }}; color:{{ m.color }}; font-size:13px; line-height:1.5; box-shadow:{{ m.shadow }};">
+                {{ m.text }}
+                <sc-if value="{{ m.hasLots }}" hint-placeholder-val="{{ false }}">
+                  <div style="margin-top:10px; display:flex; flex-direction:column; gap:8px;">
+                    <sc-for list="{{ m.lots }}" as="ml" hint-placeholder-count="2">
+                      <div onClick="{{ ml.onClick }}" title="Lot sahifasiga o'tish" style="display:flex; align-items:center; gap:10px; padding:8px; border-radius:10px; background:var(--chip); border:1px solid var(--line2); cursor:pointer;" style-hover="border-color:#0A65CC;">
+                        <div style="width:40px; height:40px; border-radius:8px; background:{{ ml.grad }}; flex:0 0 auto;"></div>
+                        <div style="min-width:0; flex:1;">
+                          <div style="font-size:12.5px; font-weight:700; color:var(--txt); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ ml.title }}</div>
+                          <div style="font-size:11.5px; color:#0A65CC; font-weight:700;">{{ ml.priceCurFmt }}</div>
+                        </div>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="flex:0 0 auto;"><path d="M9 6l6 6-6 6" stroke="#8893A4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      </div>
+                    </sc-for>
+                  </div>
+                </sc-if>
+              </div>
+            </div>
+          </sc-for>
+          <sc-if value="{{ aiFresh }}" hint-placeholder-val="{{ true }}">
+            <div style="margin-top:2px;">
+              <div style="font-size:11.5px; font-weight:700; color:var(--mut); letter-spacing:0.04em; margin-bottom:8px;">MISOLLAR</div>
+              <div style="display:flex; flex-direction:column; gap:7px;">
+                <sc-for list="{{ aiQuickPrompts }}" as="q" hint-placeholder-count="3">
+                  <button onClick="{{ q.onClick }}" style="display:flex; align-items:center; gap:8px; padding:10px 12px; border-radius:11px; border:1px solid var(--line); background:var(--card); color:var(--txt2); font-size:12.5px; font-weight:600; cursor:pointer; text-align:left;" style-hover="border-color:#6E3BF0;">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" style="flex:0 0 auto;"><path d="M12 4l1.3 3.5L17 8.7 13.3 10 12 13.6 10.7 10 7 8.7 10.7 7.5z" fill="#6E3BF0"/></svg>
+                    {{ q.label }}
+                  </button>
+                </sc-for>
+              </div>
+            </div>
+          </sc-if>
+          <sc-if value="{{ aiTyping }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex; justify-content:flex-start;">
+              <div style="padding:12px 15px; border-radius:14px 14px 14px 4px; background:var(--card); box-shadow:0 1px 3px rgba(8,18,34,0.06); display:flex; gap:5px;">
+                <span style="width:7px; height:7px; border-radius:50%; background:#6E3BF0; animation:lt-blink 1.3s infinite;"></span>
+                <span style="width:7px; height:7px; border-radius:50%; background:#6E3BF0; animation:lt-blink 1.3s infinite .2s;"></span>
+                <span style="width:7px; height:7px; border-radius:50%; background:#6E3BF0; animation:lt-blink 1.3s infinite .4s;"></span>
+              </div>
+            </div>
+          </sc-if>
+        </div>
+        <div style="padding:10px 13px 13px; background:var(--bg); border-top:1px solid var(--line2); flex:0 0 auto;">
+          <div style="display:flex; gap:8px; align-items:center; background:var(--card); border:1px solid var(--line); border-radius:13px; padding:5px 5px 5px 13px;">
+            <input value="{{ aiInput }}" onInput="{{ onAiInput }}" onKeyDown="{{ onAiKey }}" placeholder="Lot haqida so&#8216;rang..." style="flex:1; border:none; outline:none; font-size:13px; color:var(--txt); background:transparent; min-width:0;"/>
+            <button onClick="{{ onAiSend }}" style="width:36px; height:36px; border-radius:10px; border:none; background:{{ aiGrad }}; display:flex; align-items:center; justify-content:center; cursor:pointer; flex:0 0 auto;">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M4 12l16-7-7 16-2-7-7-2z" fill="#fff"/></svg>
+            </button>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- TAB: SUHBATLAR -->
+      <sc-if value="{{ aiTabHist }}" hint-placeholder-val="{{ false }}">
+        <div class="lt-scroll" style="flex:1; overflow-y:auto; padding:13px; display:flex; flex-direction:column; gap:8px;">
+          <sc-for list="{{ aiHistList }}" as="c" hint-placeholder-count="3">
+            <button onClick="{{ c.onOpen }}" style="display:flex; align-items:center; gap:11px; padding:12px 13px; border-radius:12px; border:1px solid var(--line); background:var(--card); cursor:pointer; text-align:left; width:100%;" style-hover="border-color:#0A65CC;">
+              <span style="width:34px; height:34px; border-radius:10px; background:var(--chip); display:flex; align-items:center; justify-content:center; flex:0 0 auto;">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M21 12a8 8 0 01-8 8H4l2-3a8 8 0 1115-5z" stroke="#0A65CC" stroke-width="1.7" stroke-linejoin="round"/></svg>
+              </span>
+              <span style="flex:1; min-width:0;">
+                <span style="display:block; font-size:13px; font-weight:700; color:var(--txt); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ c.title }}</span>
+                <span style="display:block; font-size:11.5px; color:var(--mut); margin-top:2px;">{{ c.date }} &middot; {{ c.count }}</span>
+              </span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="flex:0 0 auto;"><path d="M9 6l6 6-6 6" stroke="#8893A4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </sc-for>
+        </div>
+      </sc-if>
+
+      <!-- TAB: QO'LLANMALAR -->
+      <sc-if value="{{ aiTabGuides }}" hint-placeholder-val="{{ false }}">
+        <sc-if value="{{ aiGuideOpen }}" hint-placeholder-val="{{ false }}">
+          <div class="lt-scroll" style="flex:1; overflow-y:auto; padding:14px;">
+            <button onClick="{{ closeGuide }}" style="display:flex; align-items:center; gap:6px; height:30px; padding:0 10px 0 7px; border-radius:8px; border:1px solid var(--line); background:var(--card); color:#0A65CC; font-size:12px; font-weight:700; cursor:pointer; margin-bottom:12px;">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M14 6l-6 6 6 6" stroke="#0A65CC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Qo&#8216;llanmalar
+            </button>
+            <div style="font-family:'Manrope'; font-weight:800; font-size:16px; color:var(--txt); line-height:1.3;">{{ guideTitle }}</div>
+            <div style="font-size:11.5px; color:var(--mut); font-weight:600; margin-top:4px;">O&#8216;qish vaqti: {{ guideMins }}</div>
+            <div style="margin-top:12px; display:flex; flex-direction:column; gap:10px;">
+              <sc-for list="{{ guideParas }}" as="p" hint-placeholder-count="3">
+                <p style="font-size:13px; line-height:1.65; color:var(--txt2); margin:0;">{{ p }}</p>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+        <sc-if value="{{ aiGuideClosed }}" hint-placeholder-val="{{ true }}">
+          <div class="lt-scroll" style="flex:1; overflow-y:auto; padding:13px; display:flex; flex-direction:column; gap:8px;">
+            <sc-for list="{{ aiGuideList }}" as="g" hint-placeholder-count="4">
+              <button onClick="{{ g.onOpen }}" style="display:flex; align-items:flex-start; gap:11px; padding:12px 13px; border-radius:12px; border:1px solid var(--line); background:var(--card); cursor:pointer; text-align:left; width:100%;" style-hover="border-color:#6E3BF0;">
+                <span style="width:34px; height:34px; border-radius:10px; background:rgba(110,59,240,0.08); display:flex; align-items:center; justify-content:center; flex:0 0 auto;">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M5 4h9a3 3 0 013 3v13H8a3 3 0 00-3 3V4z" stroke="#6E3BF0" stroke-width="1.7" stroke-linejoin="round" transform="rotate(0)"/><path d="M9 8h5M9 12h5" stroke="#6E3BF0" stroke-width="1.7" stroke-linecap="round"/></svg>
+                </span>
+                <span style="flex:1; min-width:0;">
+                  <span style="display:block; font-size:13px; font-weight:700; color:var(--txt);">{{ g.title }}</span>
+                  <span style="display:block; font-size:12px; color:var(--txt3); line-height:1.45; margin-top:3px;">{{ g.excerpt }}</span>
+                  <span style="display:block; font-size:11px; color:var(--mut); font-weight:600; margin-top:4px;">{{ g.mins }}</span>
+                </span>
+              </button>
+            </sc-for>
+          </div>
+        </sc-if>
+      </sc-if>
+    </div>
+  </sc-if>
+
+  <!-- ===== FOOTER ===== -->
+  <footer style="margin-top:40px; background:#0C1A2E; color:#9FB1C7;">
+    <div style="max-width:1320px; margin:0 auto; padding:28px 24px; display:flex; align-items:center; gap:24px; flex-wrap:wrap;">
+      <div style="display:flex; align-items:center; gap:9px;">
+        <div style="width:28px; height:28px; border-radius:8px; background:linear-gradient(135deg,#0A65CC,#0848A0); display:flex; align-items:center; justify-content:center;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6" stroke="#fff" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"></path></svg>
+        </div>
+        <span style="font-family:'Manrope'; font-weight:800; font-size:15px; color:#fff;">E‑Auksion</span>
+      </div>
+      <nav style="display:flex; gap:20px; flex-wrap:wrap;">
+        <a href="Lotlar.dc.html" style="color:#9FB1C7; font-size:13px; font-weight:500;">Lotlar</a>
+        <a href="#" style="color:#9FB1C7; font-size:13px; font-weight:500;">Yordam</a>
+        <a href="#" style="color:#9FB1C7; font-size:13px; font-weight:500;">Savdo haqida</a>
+        <a href="#" style="color:#9FB1C7; font-size:13px; font-weight:500;">Interaktiv xizmatlar</a>
+        <a href="#" style="color:#9FB1C7; font-size:13px; font-weight:500;">Korporativ boshqaruv</a>
+        <a href="#" style="color:#9FB1C7; font-size:13px; font-weight:500;">Yangiliklar</a>
+        <a href="#" style="color:#9FB1C7; font-size:13px; font-weight:500;">Bog‘lanish</a>
+      </nav>
+      <span style="margin-left:auto; font-size:12px; color:#6C7A8C;">Veb-sayt ma‘lumotlaridan foydalanganda e-auksion.uz manbasi ko‘rsatilishi shart</span>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;defaultTheme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Light&quot;,&quot;Dark&quot;],&quot;default&quot;:&quot;Light&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Ko'rinish&quot;},&quot;showBanners&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Ko'rinish&quot;}}">
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { theme: 'light', favs: {}, expanded: {}, region: 0, faqOpen: 0, aiModal: null, catMenuOpen: false, activeGroup: 0,
+      aiOpen: false, aiMode: 'mini', aiTab: 'chat', aiGuide: null, aiInput: '', aiTyping: false,
+      aiMessages: [{ role: 'ai', text: "Assalomu alaykum. Men E-Auksion AI yordamchisiman. Lot qidirish, zakalat, ariza berish yoki to'lov shartlari haqida so'rang." }],
+      aiHistory: [
+        { title: 'Chegirmadagi lotlar', date: 'Kecha, 15:20', msgs: [ { role:'user', text:'Chegirmadagi lotlar bormi?' }, { role:'ai', text: "Boshlang'ich narxi pasaytirilgan 4 ta lot bor edi. Yangi holat uchun qayta so'rang." } ] },
+        { title: 'Ariza qanday beriladi?', date: '04.07.2026', msgs: [ { role:'user', text:'Ariza qanday beriladi?' }, { role:'ai', text: "Shaxsiy kabinetda ro'yxatdan o'ting, hisobni to'ldiring va lot sahifasida Ariza berish tugmasini bosing." } ] },
+      ] };
+    this.catTree = [
+      { label:'Avtotransport', count:342, color:'#2F6FB5', tint:'#EAF1FA', subs:[
+        {label:'Yengil avtomobillar',count:186},{label:'Yuk mashinalari',count:54},{label:'Avtobuslar',count:12},{label:'Mototsikllar',count:23},{label:'Maxsus texnika',count:31},{label:'Tirkamalar',count:18},{label:'Ehtiyot qismlar',count:18}] },
+      { label:"Ko'chmas mulk", count:268, color:'#0E9C7E', tint:'#E6F6F1', subs:[
+        {label:'Kvartiralar',count:98},{label:'Yakka tartibdagi uylar',count:44},{label:'Ofis binolari',count:33},{label:'Savdo binolari',count:29},{label:'Omborlar',count:27},{label:'Ishlab chiqarish',count:37}] },
+      { label:'Yer uchastkalari', count:154, color:'#C8861F', tint:'#FAF1E2', subs:[
+        {label:'Tijorat yerlari',count:41},{label:"Qishloq xo'jaligi yerlari",count:63},{label:'Yashash uchun',count:34},{label:'Sanoat yerlari',count:16}] },
+      { label:"Qishloq xo'jaligi", count:97, color:'#5B9E2F', tint:'#EEF6E6', subs:[
+        {label:'Traktor va texnika',count:38},{label:'Chorva mollari',count:21},{label:"Urug'lik",count:12},{label:'Mahsulotlar',count:26}] },
+      { label:'Davlat aktivlari', count:76, color:'#6A4FC0', tint:'#EEEAFA', subs:[
+        {label:'Korxona ulushlari',count:14},{label:'Bino-inshootlar',count:29},{label:'Uskunalar',count:22},{label:'Litsenziyalar',count:11}] },
+      { label:'Savdo va xizmat', count:119, color:'#C04668', tint:'#FAE9EE', subs:[
+        {label:"Do'konlar",count:47},{label:'Bozor rastalari',count:33},{label:'Pavilonlar',count:21},{label:'Umumiy ovqatlanish',count:18}] },
+      { label:'Texnika va uskunalar', count:88, color:'#2D7D8C', tint:'#E5F3F5', subs:[
+        {label:'Kompyuter texnikasi',count:19},{label:'Sanoat uskunalari',count:28},{label:'Maishiy texnika',count:24},{label:'Mebel',count:17}] },
+      { label:'Boshqa tovarlar', count:64, color:'#7A6A55', tint:'#F2EEE8', subs:[
+        {label:'Metall mahsulotlari',count:13},{label:'Qurilish mollari',count:21},{label:'Tekstil',count:14},{label:'Inventar',count:16}] },
+    ];
+    this.reportExtras = {
+      1:{ specs:[['Ishlab chiqarilgan yili','2021'],['Yurgan masofasi','45 000 km'],['Uzatmalar qutisi','Avtomat'],['Dvigatel','1.5 turbo'],['Rangi','Oq'],['Holati','Yaxshi, ekspertiza o\u2018tkazilgan']], fine:"620 000 so'm (1 ta jarima)", ban:'mib' },
+      2:{ specs:[['Ishlab chiqarilgan yili','2022'],['Yurgan masofasi','38 000 km'],['Uzatmalar qutisi','Avtomat'],['Dvigatel','2.0 benzin'],['Rangi','Qora'],['Holati','A\u2019lo']], fine:null, ban:null },
+      3:{ specs:[['Ishlab chiqarilgan yili','2019'],['Yurgan masofasi','96 000 km'],['Uzatmalar qutisi','Mexanika'],['Dvigatel','1.4 benzin'],['Rangi','Kulrang'],['Holati','Qoniqarli, kuzovda mayda chiziqlar']], fine:"1 240 000 so'm (3 ta jarima)", ban:'buyer' },
+      4:{ specs:[['Ishlab chiqarilgan yili','2020'],['Yurgan masofasi','72 000 km'],['Uzatmalar qutisi','Mexanika'],['Dvigatel','2.4 dizel'],['Yuk ko\u2018tarish','1.2 t'],['Holati','Yaxshi']], fine:null, ban:'mib' },
+      5:{ specs:[['Umumiy maydon','25 sotix'],['Bino maydoni','1 850 m\u00b2'],['Qurilgan yili','1987'],['Kommunikatsiya','Suv, elektr (gaz yo\u2018q)'],['Hujjatlar','Kadastr rasmiylashtirilgan'],['Holati','Kapital ta\u2019mir talab']], fine:null, ban:'mib' },
+      6:{ specs:[['Umumiy maydon','30 sotix'],['Bino maydoni','2 400 m\u00b2'],['Qurilgan yili','2024'],['Kommunikatsiya','To\u2018liq ulangan'],['Hujjatlar','To\u2018liq tayyor'],['Holati','Yangi, foydalanishga tayyor']], fine:null, ban:null },
+      7:{ specs:[['Umumiy maydon','40 sotix'],['Bino maydoni','3 100 m\u00b2'],['Qurilgan yili','1975'],['Kommunikatsiya','Suv, elektr, gaz'],['Maqsadli tayinlash','Ijtimoiy inshoot'],['Holati','Ta\u2019mir talab']], fine:null, ban:'buyer' },
+      8:{ specs:[['Umumiy maydon','35 sotix'],['Bino maydoni','1 600 m\u00b2'],['Qurilgan yili','2012'],['Kommunikatsiya','To\u2018liq ulangan'],['Ijara muddati','10 yil'],['Holati','Yaxshi, ofis jihozlari bilan']], fine:null, ban:null },
+    };
+    this.regionsData = [
+      { name:'Toshkent shahar', person:'Isabekov Rufat Abdulazizovich', phone:'+998 99 207 26 11', addr:"Toshkent sh., Amir Temur shox ko'chasi, 6-uy. Mo'ljal: Beeline bosh ofisi" },
+      { name:'Toshkent viloyati', person:'Karimov Sherzod Baxtiyorovich', phone:'+998 90 123 45 67', addr:"Nurafshon sh., Istiqlol ko'chasi 14-uy" },
+      { name:'Namangan viloyati', person:'Abdullayev Ilhom Rustamovich', phone:'+998 91 234 56 78', addr:"Namangan sh., Boburshoh ko'chasi 23" },
+      { name:'Andijon viloyati', person:'Yusupov Doston Anvarovich', phone:'+998 93 345 67 89', addr:"Andijon sh., Navoiy shoh ko'chasi 30" },
+      { name:"Farg'ona viloyati", person:'Tosheva Nilufar Akmalovna', phone:'+998 94 456 78 90', addr:"Farg'ona sh., Mustaqillik ko'chasi 41" },
+      { name:'Sirdaryo viloyati', person:'Ergashev Botir Olimovich', phone:'+998 95 567 89 01', addr:"Guliston sh., Islom Karimov ko'chasi 8" },
+      { name:'Jizzax viloyati', person:"Ra'no Sultonova Ergashevna", phone:'+998 97 678 90 12', addr:"Jizzax sh., Sharof Rashidov ko'chasi 5" },
+      { name:'Samarqand viloyati', person:'Nazarov Jasur Shuxratovich', phone:'+998 98 789 01 23', addr:"Samarqand sh., Registon ko'chasi 12" },
+      { name:'Qashqadaryo viloyati', person:'Xolmurodov Sardor Baxtiyorovich', phone:'+998 88 890 12 34', addr:"Qarshi sh., Nasaf ko'chasi 19" },
+      { name:'Surxondaryo viloyati', person:'Berdiyev Alisher Normurodovich', phone:'+998 99 901 23 45', addr:"Termiz sh., At-Termiziy ko'chasi 7" },
+      { name:'Buxoro viloyati', person:'Salimova Dilnoza Furqatovna', phone:'+998 90 012 34 56', addr:"Buxoro sh., Mustaqillik ko'chasi 3" },
+      { name:'Navoiy viloyati', person:"Qodirov O'tkir Ergashevich", phone:'+998 91 111 22 33', addr:"Navoiy sh., Xalqlar do'stligi ko'chasi 10" },
+      { name:'Xorazm viloyati', person:'Matyoqubov Sanjar Odilovich', phone:'+998 93 222 33 44', addr:"Urganch sh., Al-Xorazmiy ko'chasi 25" },
+      { name:"Qoraqalpog'iston Respublikasi", person:'Utemuratov Daulet Bakhytovich', phone:'+998 94 333 44 55', addr:"Nukus sh., Doslik guzari 50" },
+    ];
+    this.faqData = [
+      { q:"Ro'yxatdan qanday o'tiladi?", a:"Bosh sahifadagi \u00abShaxsiy kabinet\u00bb tugmasini bosing. Ochilgan oynadan Ro'yxatdan o'tish bandini tanlang, kerakli maydonlarni to'ldiring va OneID orqali tasdiqlang." },
+      { q:"Shaxsiy hisob qanday to'ldiriladi?", a:"Shaxsiy kabinetdagi \u00abHisobni to'ldirish\u00bb bo'limida to'lov usulini tanlang: bank kartasi, Payme, Click yoki bank o'tkazmasi orqali summani kiriting va tasdiqlang." },
+      { q:"Shaxsiy hisobdan qanday pul qaytariladi?", a:"\u00abPul qaytarish\u00bb arizasini shaxsiy kabinetdan yuboring. Mablag' 3 ish kuni ichida ko'rsatilgan bank hisobingizga qaytariladi." },
+      { q:'Lotga qanday ariza beriladi?', a:"Lot sahifasidagi \u00abAriza berish\u00bb tugmasini bosing, zakalat summasini to'lang va arizani elektron imzo bilan tasdiqlang." },
+      { q:"G'oliblik bayonnomasi qanday tekshiriladi?", a:"Auksion yakunida g'olib shaxsiy kabinetiga bayonnoma yuboriladi. Uni \u00abMening hujjatlarim\u00bb bo'limida ko'rib, elektron imzo bilan tasdiqlashingiz mumkin." },
+      { q:"Loginimni qanday aniqlasa bo'ladi?", a:"Kirish oynasidagi \u00abLoginni unutdingizmi?\u00bb havolasini bosing — ro'yxatdan o'tgan telefon raqamingizga login yuboriladi." },
+    ];
+    this.aiRaw = [
+      { id:1, cat:'avto', title:'Sedan avtomobil (Malibu 2)', addr:"Qashqadaryo vil., Dehqonobod tumani, Navro'z ko'chasi 48-uy", dt:'20.07.2026 09:00', ps:45000000000, disc:0, inst:false, area:'', views:300, verdict:'cheap', vp:16, num:'159785713', pros:['Kam raqobat kutilmoqda','Hujjatlari tayyor'], cons:['Hujjatlar tekshiruvda'] },
+      { id:2, cat:'avto', title:'SUV avtomobil', addr:"Samarqand vil., Urgut tumani, Mustaqillik ko'chasi 48-uy", dt:'05.08.2026 09:00', ps:20000000000, disc:0, inst:true, area:'', views:150, verdict:'market', vp:0, num:'159785714', pros:['Likvid model','Muddatli to\u2018lov mavjud'], cons:['O\u2018rtacha raqobat'] },
+      { id:3, cat:'avto', title:'Hatchback avtomobil', addr:"Farg'ona vil., Quva tumani, Bog'bon ko'chasi 10-uy", dt:'12.08.2026 09:00', ps:30000000000, disc:0, inst:false, area:'', views:100, verdict:'cheap', vp:9, num:'159785715', pros:['Tejamkor segment'], cons:['Yurishi yuqori'] },
+      { id:4, cat:'avto', title:'Pikap avtomobil', addr:"Farg'ona vil., Quva tumani, Bog'bon ko'chasi 12-uy", dt:'12.08.2026 11:00', ps:30000000000, disc:0, inst:true, area:'', views:120, verdict:'market', vp:0, num:'159785716', pros:['Tijorat uchun qulay'], cons:['Ehtiyot qismlar qimmat'] },
+    ];
+    this.discRaw = [
+      { id:5, cat:'savdo', title:'Noturar joy (sobiq Aqcha dam olish oromgohi bino-inshootlari)', addr:"Qashqadaryo vil., Dehqonobod tumani, Navro'z ko'chasi 48-uy", dt:'15.10.2026 09:00', ps:22255357143, disc:30, inst:true, area:'25 sotix', views:254, verdict:'cheap', vp:30, num:'159785712', pros:['30% chegirma','Katta maydon'], cons:['Ta\u2019mir talab'] },
+      { id:6, cat:'davlat', title:'Tijorat binosi (yangi qurilgan)', addr:"Toshkent sh., Shayxontohur tumani, Mustaqillik ko'chasi 12-uy", dt:'20.11.2026 09:00', ps:56250000000, disc:20, inst:false, area:'30 sotix', views:300, verdict:'cheap', vp:20, num:'159785713', pros:['Yangi qurilish','Markaziy joylashuv'], cons:['Yuqori boshlang\u2018ich summa'] },
+      { id:7, cat:'uy', title:'Ijtimoiy inshoot (maktab binosi)', addr:"Toshkent sh., Shayxontohur tumani, Mustaqillik ko'chasi 12-uy", dt:'05.12.2026 09:00', ps:22222222222, disc:10, inst:true, area:'40 sotix', views:150, verdict:'market', vp:10, num:'159785714', pros:['Ijtimoiy maqsadli imtiyozlar'], cons:['Qayta ixtisoslashtirish cheklangan'] },
+      { id:8, cat:'davlat', title:'Ijara uchun bino (ofis binosi)', addr:"Toshkent sh., Shayxontohur tumani, Mustaqillik ko'chasi 12-uy", dt:'12.12.2026 09:00', ps:33333333333, disc:10, inst:false, area:'35 sotix', views:100, verdict:'cheap', vp:10, num:'159785715', pros:['Tayyor ofis infratuzilmasi'], cons:['Ijara shartlari qat\u2019iy'] },
+    ];
+  }
+
+  get guides() {
+    return [
+      { title: 'Lotga qanday ariza beriladi?', mins: '3 daqiqa', excerpt: "Ro'yxatdan o'tishdan ariza tasdiqlashgacha bo'lgan 4 qadam.",
+        paras: [
+          "1. Shaxsiy kabinetda OneID orqali ro'yxatdan o'ting va hisobingizni to'ldiring \u2014 lotning zakalat summasi hisobingizda bo'lishi kerak.",
+          "2. Lot sahifasida \u201cAriza berish\u201d tugmasini bosing. Tizim zakalat summasini avtomatik band qiladi.",
+          "3. Arizani elektron imzo bilan tasdiqlang. Ariza qabul muddati tugagunga qadar uni bekor qilishingiz mumkin.",
+          "4. Savdo kuni auksion zaliga kirib, narx taklif qilishingiz mumkin. G'olib bo'lsangiz, bayonnoma shaxsiy kabinetingizga yuboriladi." ] },
+      { title: 'Zakalat qanday ishlaydi?', mins: '2 daqiqa', excerpt: 'Zakalat summasi, band qilinishi va qaytarilishi.',
+        paras: [
+          "Zakalat \u2014 lotda ishtirok etish uchun band qilinadigan kafolat summasi (odatda boshlang'ich narxning 2,5\u201325 foizi, lot shartida ko'rsatiladi).",
+          "Ariza berganingizda zakalat hisobingizda band qilinadi. Yutqazsangiz \u2014 to'liq yechib beriladi.",
+          "G'olib bo'lsangiz, zakalat sotib olish summasining bir qismi sifatida hisobga olinadi. Shartnomadan bosh tortsangiz, zakalat qaytarilmaydi." ] },
+      { title: "Muddatli (bo'lib) to'lash shartlari", mins: '3 daqiqa', excerpt: "60 oygacha bo'lib to'lash, chegirma va foizlar.",
+        paras: [
+          "Ayrim davlat aktivlarini 60 oygacha teng ulushlarda bo'lib to'lash mumkin \u2014 bu lot sahifasida \u201cMuddatli bo'lib to'lash\u201d belgisi bilan ko'rsatiladi.",
+          "Bir oy ichida to'liq to'lasangiz, Markaziy bank stavkasi miqdorida chegirma olasiz.",
+          "Dastlabki to'lov 35% dan kam bo'lsa, qolgan summaga yillik foiz hisoblanadi. 35% dan ko'p to'lasangiz, mulkni kredit garovi sifatida qo'yish huquqi beriladi." ] },
+      { title: 'AI vositalaridan foydalanish', mins: '2 daqiqa', excerpt: 'AI qidiruv, AI xulosa, hujjat tahlili va tarjima.',
+        paras: [
+          "AI qidiruv: qidiruv maydoniga tabiiy tilda yozing \u2014 masalan \u201cToshkentda 200 mln gacha avtomobil\u201d \u2014 tizim mos lotlarni filtrlab beradi.",
+          "AI xulosa: har lot kartasidagi \u2726 tugmasi lot bo'yicha hujjatlar, huquqiy holat va e'tibor talab qiluvchi jihatlarni jamlab beradi.",
+          "Lot sahifasida AI hujjatlarni izohlaydi, huquqiy shartlarni soddalashtiradi va ma'lumotlarni boshqa tillarga tarjima qiladi." ] },
+    ];
+  }
+
+  sendAi(text) {
+    const t = (text || '').trim();
+    if (!t) return;
+    this.setState(s => ({ aiMessages: s.aiMessages.concat([{ role:'user', text: t }]), aiInput: '', aiTyping: true }));
+    setTimeout(() => {
+      const r = this.aiReply(t.toLowerCase());
+      this.setState(s => ({ aiTyping: false, aiMessages: s.aiMessages.concat([r]) }));
+    }, 900);
+  }
+
+  aiReply(t) {
+    if (/zakalat/.test(t)) return { role:'ai', text:"Zakalat \u2014 lotda ishtirok etish uchun band qilinadigan kafolat summasi (miqdori lot shartida ko'rsatiladi). Ariza berganingizda hisobingizda band qilinadi, yutqazsangiz to'liq qaytariladi." };
+    if (/ariza/.test(t)) return { role:'ai', text:"Ariza berish uchun shaxsiy kabinetda ro'yxatdan o'ting, hisobingizni to'ldiring va lot sahifasida \u201cAriza berish\u201d tugmasini bosing. Batafsil \u2014 Qo'llanmalar bo'limida." };
+    if (/chegirma|pasay/.test(t)) return { role:'ai', text:"Boshlang'ich narxi pasaytirilgan lotlardan namunalar:", lots: this.discRaw.slice(0,2).map(l => this.buildView(l)) };
+    if (/avto|mashina|kvartira|uy|yer|bino|savdo|lot/.test(t)) return { role:'ai', text:"So'rovingizga mos lotlardan namunalar. To'liq qidiruv uchun Lotlar sahifasidagi AI qidiruvdan foydalaning:", lots: this.aiRaw.slice(0,2).map(l => this.buildView(l)) };
+    return { role:'ai', text:"Men lot qidirish, zakalat, ariza berish va to'lov shartlari bo'yicha yordam bera olaman. Masalan: \u201cToshkentda avtomobil lotlari\u201d deb yozing." };
+  }
+
+  componentDidMount() {
+    let t = 'light';
+    try { t = localStorage.getItem('ea-theme') || (this.props.defaultTheme === 'Dark' ? 'dark' : 'light'); } catch(e) {}
+    this.applyTheme(t);
+  }
+  applyTheme(t) {
+    document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('ea-theme', t); } catch(e) {}
+    this.setState({ theme: t });
+  }
+
+  fmt(n){ return n.toLocaleString('ru-RU').replace(/\u00a0/g,' ') + " so'm"; }
+  gradFor(c){ return ({
+    avto:'linear-gradient(135deg,#2B4C7E,#4F86C6)',
+    uy:'linear-gradient(135deg,#0E7C66,#3FB89A)',
+    yer:'linear-gradient(135deg,#B5762A,#E0A94E)',
+    davlat:'linear-gradient(135deg,#4B3B8F,#7A63C9)',
+    savdo:'linear-gradient(135deg,#B03A5B,#E0708E)'
+  })[c]; }
+  iconFor(c){
+    const h = React.createElement;
+    const p = (d, extra) => h('path', Object.assign({ d, stroke:'#fff', strokeWidth:1.6, fill:'none', strokeLinejoin:'round', strokeLinecap:'round' }, extra||{}));
+    const svg = (kids) => h('svg', { width:80, height:80, viewBox:'0 0 64 64', fill:'none' }, kids);
+    if(c==='avto') return svg([ p('M10 40 L16 26 Q18 22 24 22 L40 22 Q46 22 48 26 L54 40'), p('M6 40 L58 40 L58 47 Q58 49 56 49 L8 49 Q6 49 6 47 Z'), h('circle',{cx:18,cy:49,r:5,stroke:'#fff',strokeWidth:1.6}), h('circle',{cx:46,cy:49,r:5,stroke:'#fff',strokeWidth:1.6}) ]);
+    if(c==='uy') return svg([ p('M14 28 L14 50 L50 50 L50 28'), p('M10 30 L32 14 L54 30'), h('rect',{x:21,y:36,width:8,height:8,stroke:'#fff',strokeWidth:1.6}), h('rect',{x:35,y:36,width:8,height:8,stroke:'#fff',strokeWidth:1.6}) ]);
+    if(c==='yer') return svg([ p('M8 44 L24 30 L40 40 L56 24'), p('M8 50 L56 50'), h('rect',{x:6,y:14,width:52,height:40,rx:3,stroke:'#fff',strokeWidth:1.6,strokeDasharray:'5 5'}) ]);
+    if(c==='davlat') return svg([ p('M10 24 L32 12 L54 24'), p('M12 24 L52 24'), p('M14 24 L14 46 M24 24 L24 46 M40 24 L40 46 M50 24 L50 46'), p('M10 50 L54 50') ]);
+    return svg([ p('M12 26 L52 26 L50 50 L14 50 Z'), p('M10 18 L54 18 L52 26 L12 26 Z'), p('M22 18 L22 26 M32 18 L32 26 M42 18 L42 26'), p('M27 50 L27 38 L37 38 L37 50') ]);
+  }
+  verdictStyle(v, vp){
+    if(v==='cheap') return { vBg:'#E7F6EE', vColor:'#137A3E', vText: (vp||0) + '% arzon' };
+    if(v==='expensive') return { vBg:'#FBE9E9', vColor:'#C0392B', vText:(vp||0)+'% qimmat' };
+    return { vBg:'rgba(255,255,255,0.92)', vColor:'#475569', vText:'Bozor narxida' };
+  }
+  buildView(l){
+    const st = this.state;
+    const fav = !!st.favs[l.id];
+    const price = l.disc ? Math.round(l.ps * (1 - l.disc/100) / 1000000) * 1000000 : l.ps;
+    return Object.assign({}, l, this.verdictStyle(l.verdict, l.vp), {
+      grad: this.gradFor(l.cat),
+      icon: this.iconFor(l.cat),
+      lotNum: '\u2116 ' + l.num,
+      priceCurFmt: this.fmt(price),
+      priceStartFmt: this.fmt(l.ps),
+      hasDisc: l.disc > 0,
+      discLabel: '-' + l.disc + '%',
+      hasInst: !!l.inst,
+      hasArea: !!l.area,
+      heartFill: fav ? '#DC2626' : 'none',
+      heartStroke: fav ? '#DC2626' : '#5A6A7E',
+      expanded: !!st.expanded[l.id],
+      onFav: () => this.setState(s => ({ favs: Object.assign({}, s.favs, { [l.id]: !s.favs[l.id] }) })),
+      onExpand: () => this.setState({ aiModal: l.id }),
+    });
+  }
+
+  renderVals(){
+    const st = this.state;
+    const dark = st.theme === 'dark';
+    const h = React.createElement;
+    const tileIcon = (paths, color) => h('svg', { width:20, height:20, viewBox:'0 0 24 24', fill:'none' },
+      paths.map((d,i) => h('path', { key:i, d, stroke:color, strokeWidth:1.7, strokeLinejoin:'round', strokeLinecap:'round' })));
+    const mulkTiles = [
+      { label:'Davlat aktivlari', count:76, tint:'#EEEAFA', icon: tileIcon(['M10 24 L32 12','M4 10l8-5 8 5','M5 10h14','M6 10v9M12 10v9M18 10v9','M4 21h16'], '#6A4FC0') },
+      { label:'Davlat mulkini ijaraga berish', count:64, tint:'#E5F3F5', icon: tileIcon(['M4 20h16','M6 20V9l6-4.5L18 9v11','M9.5 20v-5h5v5'], '#2D7D8C') },
+      { label:"Dehqon xo'jaligiga mo'ljallangan yer", count:63, tint:'#EEF6E6', icon: tileIcon(['M3 18l6-5 5 3.5L21 10','M3 21h18'], '#5B9E2F') },
+      { label:"Qishloq xo'jaligiga mo'ljallangan yer", count:41, tint:'#FAF1E2', icon: tileIcon(['M4 20c4-1 6-4 6-8M10 12c0-4 3-7 7-8 0 5-2 9-7 8z','M4 20h16'], '#C8861F') },
+      { label:"Ko'chmas mulk", count:268, tint:'#E6F6F1', icon: tileIcon(['M5 21V10l7-5 7 5v11','M9 21v-6h6v6','M3 21h18'], '#0E9C7E') },
+      { label:'Avtotransport', count:342, tint:'#EAF1FA', icon: tileIcon(['M4 16l2-6q.6-2 3-2h6q2.4 0 3 2l2 6','M3 16h18v4H3z','M7 20v1.5M17 20v1.5'], '#2F6FB5') },
+      { label:'Yer uchastkalari', count:154, tint:'#FAF1E2', icon: tileIcon(['M4 6h16v14H4z','M4 12h16','M12 6v14'], '#C8861F') },
+      { label:"Yer qa'ri uchastkasidan foydalanish huquqi", count:22, tint:'#FAE9EE', icon: tileIcon(['M12 3v7M8 7l4 3 4-3','M5 14h14l2 7H3z'], '#C04668') },
+    ];
+    const partners = [
+      { name:'E-Auksion Shop', desc:"Xususiy va davlat foydasiga olingan mol-mulklar realizatsiyasi", tint:'#EAF1FA', icon: tileIcon(['M4 7h16l-1.5 12h-13z','M8 10V6a4 4 0 018 0v4'], '#0A65CC') },
+      { name:'Davlat mulki portali', desc:"Davlat mulki obyektlari bilan savdolar to'g'risidagi ma'lumotlar", tint:'#EEEAFA', icon: tileIcon(['M4 20h16','M6 20V9l6-4.5L18 9v11','M10 13h4'], '#6A4FC0') },
+      { name:'IPO platformasi', desc:"Yirik davlat kompaniyalari aksiyalari oldi-sotdi jarayoni", tint:'#E6F6F1', icon: tileIcon(['M4 20h16','M6 16l4-5 4 3 5-7'], '#0E9C7E') },
+    ];
+    const news = [
+      { date:'18.06.2026', views:1, grad:'linear-gradient(135deg,#2B4C7E,#4F86C6)', title:"\u201cElektron onlayn-auksionlarni tashkil etish\u201d aksiyadorlik jamiyati Kuzatuv kengashining mustaqil a'zoligi uchun tanlov e'lon qiladi" },
+      { date:'05.08.2026', views:15, grad:'linear-gradient(135deg,#0E7C66,#3FB89A)', title:"AJda Buxgalteriya boshqarmasi hisobchisi lavozimiga 0,75 stavkaga nomzodlarni jalb etish bo'yicha e'lon" },
+      { date:'18.06.2026', views:250, grad:'linear-gradient(135deg,#4B3B8F,#7A63C9)', title:"2026-yil yanvar-mart oylarida \u201cE-auksion\u201d elektron savdo platformasi faoliyati natijalari yuzasidan ma'lumot" },
+      { date:'18.06.2026', views:13, grad:'linear-gradient(135deg,#B5762A,#E0A94E)', title:"Toshkent aeroportiga ijtimoiy tashabbus doirasida 30 ta nogironlar aravachasi joylashtirildi" },
+    ];
+    const stats = [
+      { value:'17 131 512', label:'Barcha auksionlar' },
+      { value:'2 131 512', label:'Foydalanuvchilar soni' },
+      { value:'171', label:'Mol-mulk turlari' },
+      { value:'87 392', label:"O'tkazilayotgan auksionlar" },
+      { value:'24 129 392', label:'Yakunlangan auksionlar' },
+      { value:'214', label:'Joriy auksionlar' },
+    ];
+    const faqs = this.faqData.map((f, i) => ({
+      q: f.q, a: f.a,
+      open: st.faqOpen === i,
+      qColor: st.faqOpen === i ? '#0A65CC' : 'var(--txt)',
+      rot: st.faqOpen === i ? 'rotate(45deg)' : 'rotate(0deg)',
+      onToggle: () => this.setState(s => ({ faqOpen: s.faqOpen === i ? -1 : i })),
+    }));
+    const regions = this.regionsData.map((r, i) => ({
+      name: r.name,
+      bg: st.region === i ? 'rgba(10,101,204,0.10)' : 'transparent',
+      color: st.region === i ? '#0A65CC' : 'var(--txt2)',
+      dot: st.region === i ? '#0A65CC' : '#C2CCDA',
+      onClick: () => this.setState({ region: i }),
+    }));
+    const goLots = () => { window.location.href = 'Lotlar.dc.html'; };
+    const aGroup = this.catTree[st.activeGroup] || this.catTree[0];
+    const catGroups = this.catTree.map((g, i) => ({
+      label: g.label, count: g.count, color: g.color, tint: g.tint,
+      rowBg: i === st.activeGroup ? 'var(--chip)' : 'transparent',
+      onHover: () => { if(this.state.activeGroup !== i) this.setState({ activeGroup: i }); },
+      onClick: goLots,
+    }));
+    const activeSubs = aGroup.subs.map(s => ({ label: s.label, count: s.count, onClick: goLots }));
+
+    const ar = this.regionsData[st.region];
+
+    // ---- AI report modal ----
+    const mlRaw = st.aiModal ? this.aiRaw.concat(this.discRaw).find(l => l.id === st.aiModal) : null;
+    let modal = { aiModalOpen: false };
+    if (mlRaw) {
+      const ex = this.reportExtras[mlRaw.id] || { specs: [], fine: null, ban: null };
+      const mv = this.buildView(mlRaw);
+      const win = mlRaw.verdict === 'cheap' ? 72 : 51;
+      modal = {
+        aiModalOpen: true,
+        mTitle: mlRaw.title,
+        mNum: '\u2116 ' + mlRaw.num,
+        mPrice: mv.priceCurFmt,
+        mVBg: mv.vBg, mVColor: mv.vColor, mVText: mv.vText,
+        mSpecs: ex.specs.map(s => ({ k: s[0], v: s[1] })),
+        mFineOk: !ex.fine,
+        mFineBg: ex.fine ? '#FBF0E2' : '#E7F6EE',
+        mFineColor: ex.fine ? '#C77A12' : '#137A3E',
+        mFineText: ex.fine ? ('Jarima mavjud: ' + ex.fine + ". Auksiondan oldin to'lanishi shart emas — narxga ta'sir qilmaydi, lekin hisobga oling.") : "Jarimalar aniqlanmadi — mulk bo'yicha to'lanmagan jarimalar yo'q.",
+        mBanOk: !ex.ban,
+        mBanBg: ex.ban ? (ex.ban === 'mib' ? '#EAF1FA' : '#FBF0E2') : '#E7F6EE',
+        mBanColor: ex.ban ? (ex.ban === 'mib' ? '#0A65CC' : '#C77A12') : '#137A3E',
+        mBanText: ex.ban === 'mib'
+          ? "Taqiq mavjud. G'olib aniqlangach, taqiqni MIB o'zi avtomatik yechib beradi — xaridordan alohida ariza talab qilinmaydi (odatda 3 ish kuni)."
+          : ex.ban === 'buyer'
+            ? "Taqiq mavjud. Taqiqni yechish uchun xaridor g'oliblik bayonnomasi bilan MIBga ariza topshirishi kerak (odatda 3\u20135 ish kuni)."
+            : "Taqiq va hibslar yo'q — mulk yuridik jihatdan toza.",
+        mPros: mlRaw.pros, mCons: mlRaw.cons,
+        mWin: win, mWinW: win + '%',
+        mWinColor: win >= 66 ? '#16A34A' : '#D97706',
+        mSummary: "Hujjatlar va huquqiy holat tahlili asosida lot ishtirok uchun mos. Ariza berishdan oldin zakalat summasini tayyorlab qo'ying va auksion kuni o'z limitingizdan oshmang.",
+        closeModal: () => this.setState({ aiModal: null }),
+        goDetails: () => { window.location.href = 'Lot details.dc.html'; },
+        stopClick: (e) => e.stopPropagation(),
+      };
+    } else {
+      modal.closeModal = () => this.setState({ aiModal: null });
+      modal.stopClick = (e) => e.stopPropagation();
+    }
+
+    return Object.assign(modal, {
+      goDetails: () => { window.location.href = 'Lot details.dc.html'; },
+      aiGrad: 'linear-gradient(135deg,#0A65CC,#6E3BF0)',
+      aiOpen: st.aiOpen, aiTyping: st.aiTyping, aiInput: st.aiInput,
+      openAI: () => this.setState({ aiOpen: true }),
+      closeAI: () => this.setState({ aiOpen: false }),
+      aiIsModal: st.aiMode === 'modal',
+      aiTop: st.aiMode === 'side' ? '0px' : (st.aiMode === 'modal' ? '50%' : 'auto'),
+      aiRight: st.aiMode === 'modal' ? 'auto' : (st.aiMode === 'side' ? '0px' : '26px'),
+      aiBottom: st.aiMode === 'side' ? '0px' : (st.aiMode === 'modal' ? 'auto' : '96px'),
+      aiLeft: st.aiMode === 'modal' ? '50%' : 'auto',
+      aiW: st.aiMode === 'modal' ? 'min(780px, 94vw)' : (st.aiMode === 'side' ? '430px' : 'min(400px, 92vw)'),
+      aiH: st.aiMode === 'side' ? 'auto' : (st.aiMode === 'modal' ? 'min(660px, 88vh)' : 'min(580px, 78vh)'),
+      aiRad: st.aiMode === 'side' ? '0px' : '18px',
+      aiTransform: st.aiMode === 'modal' ? 'translate(-50%,-50%)' : 'none',
+      setAiModal: () => this.setState({ aiMode: 'modal' }),
+      setAiSide: () => this.setState({ aiMode: 'side' }),
+      setAiMini: () => this.setState({ aiMode: 'mini' }),
+      aiModalBtnBg: st.aiMode === 'modal' ? 'rgba(255,255,255,0.28)' : 'rgba(255,255,255,0.12)',
+      aiSideBtnBg: st.aiMode === 'side' ? 'rgba(255,255,255,0.28)' : 'rgba(255,255,255,0.12)',
+      aiMiniBtnBg: st.aiMode === 'mini' ? 'rgba(255,255,255,0.28)' : 'rgba(255,255,255,0.12)',
+      aiTabChat: st.aiTab === 'chat', aiTabHist: st.aiTab === 'history', aiTabGuides: st.aiTab === 'guides',
+      aiTabs: [
+        { key:'chat', label:'Chat' },
+        { key:'history', label:'Suhbatlar' },
+        { key:'guides', label:"Qo'llanmalar" },
+      ].map(t => ({
+        label: t.label,
+        color: st.aiTab === t.key ? '#0A65CC' : 'var(--txt3)',
+        brd: st.aiTab === t.key ? '2px solid #0A65CC' : '2px solid transparent',
+        onClick: () => this.setState({ aiTab: t.key, aiGuide: null }),
+      })),
+      aiFresh: st.aiMessages.length <= 1 && !st.aiTyping,
+      newChat: () => this.setState(s2 => {
+        const hasUser = s2.aiMessages.some(m => m.role === 'user');
+        const hist = hasUser
+          ? [{ title: (s2.aiMessages.find(m => m.role === 'user') || { text: 'Suhbat' }).text.slice(0, 40), date: 'Hozir', msgs: s2.aiMessages.map(m => ({ role: m.role, text: m.text })) }].concat(s2.aiHistory)
+          : s2.aiHistory;
+        return { aiHistory: hist, aiTab: 'chat', aiTyping: false,
+          aiMessages: [{ role: 'ai', text: "Assalomu alaykum. Yangi suhbat boshlandi \u2014 lot qidirish, zakalat, ariza berish yoki hujjatlar haqida so'rang." }] };
+      }),
+      aiHistList: st.aiHistory.map((c, i) => ({
+        title: c.title, date: c.date, count: c.msgs.length + ' xabar',
+        onOpen: () => this.setState({ aiMessages: c.msgs.slice(), aiTab: 'chat', aiGuide: null }),
+      })),
+      aiGuideOpen: st.aiGuide !== null,
+      aiGuideClosed: st.aiGuide === null,
+      aiGuideList: this.guides.map((g, i) => ({
+        title: g.title, mins: g.mins, excerpt: g.excerpt,
+        onOpen: () => this.setState({ aiGuide: i }),
+      })),
+      guideTitle: st.aiGuide !== null ? this.guides[st.aiGuide].title : '',
+      guideMins: st.aiGuide !== null ? this.guides[st.aiGuide].mins : '',
+      guideParas: st.aiGuide !== null ? this.guides[st.aiGuide].paras : [],
+      closeGuide: () => this.setState({ aiGuide: null }),
+      aiMessages: st.aiMessages.map(m => ({
+        text: m.text,
+        justify: m.role==='user' ? 'justify-content:flex-end;' : 'justify-content:flex-start;',
+        bg: m.role==='user' ? '#0A65CC' : 'var(--card)',
+        color: m.role==='user' ? '#fff' : 'var(--txt2)',
+        radius: m.role==='user' ? '14px 14px 4px 14px' : '14px 14px 14px 4px',
+        shadow: m.role==='user' ? 'none' : '0 1px 3px rgba(8,18,34,0.06)',
+        hasLots: !!(m.lots && m.lots.length),
+        lots: (m.lots||[]).map(ml => ({ title: ml.title, priceCurFmt: ml.priceCurFmt, grad: ml.grad, onClick: () => { window.location.href = 'Lot details.dc.html'; } })),
+      })),
+      onAiInput: (e) => this.setState({ aiInput: e.target.value }),
+      onAiKey: (e) => { if(e.key==='Enter'){ this.sendAi(this.state.aiInput); } },
+      onAiSend: () => this.sendAi(this.state.aiInput),
+      aiQuickPrompts: ['Toshkentda avtomobil lotlari', 'Chegirmadagi lotlar', 'Zakalat qanday ishlaydi?'].map(q => ({ label: q, onClick: () => this.sendAi(q) })),
+      mulkTiles, partners, news, stats, faqs, regions,
+      aiLots: this.aiRaw.map(l => this.buildView(l)),
+      discLots: this.discRaw.map(l => this.buildView(l)),
+      activeRegionName: ar.name, regionPerson: ar.person, regionPhone: ar.phone, regionAddr: ar.addr,
+      catMenuOpen: st.catMenuOpen,
+      catMenuClosed: !st.catMenuOpen,
+      catGroups, activeSubs,
+      activeGroupLabel: aGroup.label,
+      toggleCatMenu: () => this.setState(s => ({ catMenuOpen: !s.catMenuOpen })),
+      closeCatMenu: () => this.setState({ catMenuOpen: false }),
+      activeGroupAll: goLots,
+      toggleTheme: () => this.applyTheme(dark ? 'light' : 'dark'),
+      themeKnobLeft: dark ? '31px' : '3px',
+      sunColor: dark ? '#7E8CA0' : '#C8861F',
+      moonColor: dark ? '#7CC0FF' : '#98A4B6',
+    });
+  }
+}
+</script>
+</body>
+</html>
